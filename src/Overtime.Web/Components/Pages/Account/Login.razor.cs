@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Http;
 using Overtime.Web.Resources;
+using Overtime.Web.Services.Users;
 
 namespace Overtime.Web.Components.Pages.Account;
 
@@ -46,8 +47,8 @@ public partial class Login
 
     private async Task RequestCode()
     {
-        var phone = Overtime.Web.Services.OtpService.NormalizePhone(PhoneModel.Phone);
-        if (!Overtime.Web.Services.OtpService.IsValidPhone(phone))
+        var phone = OtpService.NormalizePhone(PhoneModel.Phone);
+        if (!OtpService.IsValidPhone(phone))
         {
             _error = Localizer["Login_InvalidPhoneError"].Value;
             return;
@@ -81,7 +82,7 @@ public partial class Login
     private async Task VerifyCode()
     {
         var phone = Phone ?? "";
-        var code = Overtime.Web.Services.OtpService.NormalizePhone(OtpModel.Code);
+        var code = OtpService.NormalizePhone(OtpModel.Code);
 
         var (ok, error, user) = await OtpService.VerifyCodeAsync(phone, code);
         if (!ok || user is null)

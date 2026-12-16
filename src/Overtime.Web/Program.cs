@@ -4,6 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
 using Overtime.Web.Components;
 using Overtime.Web.Services;
+using Overtime.Web.Services.Cart;
+using Overtime.Web.Services.Catalog;
+using Overtime.Web.Services.Orders;
+using Overtime.Web.Services.Users;
+using OtpService = Overtime.Web.Services.Users.OtpService;
 
 var builder = WebApplication.CreateBuilder(args);
 

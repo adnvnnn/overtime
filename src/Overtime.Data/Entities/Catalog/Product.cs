@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Overtime.Data.Entities;
+namespace Overtime.Data.Entities.Catalog;
 
 public class Product
 {

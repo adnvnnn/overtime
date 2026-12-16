@@ -1,4 +1,6 @@
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Orders;
+using Overtime.Data.Entities.Payments;
 
 namespace Overtime.Web.Services.Payments;
 

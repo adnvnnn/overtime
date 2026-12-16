@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Orders;
 
-namespace Overtime.Admin.Services;
+namespace Overtime.Admin.Services.Orders;
 
 public class AdminOrderService(IDbContextFactory<AppDbContext> dbFactory)
 {

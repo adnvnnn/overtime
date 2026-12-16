@@ -1,4 +1,4 @@
-namespace Overtime.Data.Entities;
+namespace Overtime.Data.Entities.Catalog;
 
 // Explicit join entity for the Product<->Category many-to-many relationship
 // (rather than EF's implicit skip-navigation join table) so the FK column

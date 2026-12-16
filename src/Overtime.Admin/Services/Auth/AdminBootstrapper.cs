@@ -1,8 +1,7 @@
-using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Users;
 
-namespace Overtime.Admin.Services;
+namespace Overtime.Admin.Services.Auth;
 
 public static class AdminBootstrapper
 {

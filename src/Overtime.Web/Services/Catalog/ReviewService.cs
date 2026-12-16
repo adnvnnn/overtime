@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
+using Overtime.Data.Entities.Users;
 using Overtime.Web.Resources;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Catalog;
 
 public record ReviewLine(int Id, int UserId, string ReviewerName, int Rating, string? Comment, DateTime CreatedAt);
 

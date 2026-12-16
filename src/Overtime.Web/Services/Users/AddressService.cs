@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Users;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Users;
 
 public record AddressLine(int Id, string RecipientName, string PhoneNumber, string Province, string City, string District, string Address1, string? Address2, string PostalCode, bool IsDefault);
 

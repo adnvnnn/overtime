@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
 
 namespace Overtime.Admin.Components.Pages;
 

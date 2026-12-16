@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Catalog;
 
 public class BannerService(IDbContextFactory<AppDbContext> dbFactory)
 {

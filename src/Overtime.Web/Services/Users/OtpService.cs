@@ -2,10 +2,10 @@ using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Users;
 using Overtime.Web.Resources;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Users;
 
 public partial class OtpService(IDbContextFactory<AppDbContext> dbFactory, IStringLocalizer<AppStrings> localizer)
 {

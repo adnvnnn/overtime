@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Users;
 
-namespace Overtime.Admin.Services;
+namespace Overtime.Admin.Services.Users;
 
 public class AdminCustomerService(IDbContextFactory<AppDbContext> dbFactory)
 {

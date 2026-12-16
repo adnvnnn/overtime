@@ -1,4 +1,6 @@
 @page "/product/{Slug}"
+@using Overtime.Web.Services.Cart
+@using Overtime.Web.Services.Catalog
 @implements IAsyncDisposable
 @inject ProductService ProductService
 @inject CartService CartService

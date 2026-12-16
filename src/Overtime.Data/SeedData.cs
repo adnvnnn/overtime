@@ -1,4 +1,7 @@
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
+using Overtime.Data.Entities.Orders;
+using Overtime.Data.Entities.Users;
 
 namespace Overtime.Data;
 

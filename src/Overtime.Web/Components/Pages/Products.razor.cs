@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
 using Overtime.Web.Services;
 
 namespace Overtime.Web.Components.Pages;

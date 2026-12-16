@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Localization;
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Orders;
+using Overtime.Data.Entities.Payments;
 using Overtime.Web.Resources;
 
 namespace Overtime.Web.Services.Payments;

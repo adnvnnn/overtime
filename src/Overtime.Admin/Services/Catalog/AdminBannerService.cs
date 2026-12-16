@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
 
-namespace Overtime.Admin.Services;
+namespace Overtime.Admin.Services.Catalog;
 
 public class AdminBannerService(IDbContextFactory<AppDbContext> dbFactory)
 {

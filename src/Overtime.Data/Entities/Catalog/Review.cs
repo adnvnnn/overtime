@@ -1,4 +1,6 @@
-namespace Overtime.Data.Entities;
+using Overtime.Data.Entities.Users;
+
+namespace Overtime.Data.Entities.Catalog;
 
 public class Review
 {

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
 using Overtime.Web.Services;
 
 namespace Overtime.Web.Components.Pages;

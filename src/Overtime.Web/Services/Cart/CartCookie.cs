@@ -1,4 +1,4 @@
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Cart;
 
 public static class CartCookie
 {

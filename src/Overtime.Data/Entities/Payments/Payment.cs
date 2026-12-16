@@ -1,4 +1,6 @@
-namespace Overtime.Data.Entities;
+using Overtime.Data.Entities.Orders;
+
+namespace Overtime.Data.Entities.Payments;
 
 // One row per gateway attempt against an Order. Manual (cash-on-delivery style) checkouts
 // still get a row here so the order's payment history is uniform once a real gateway is wired in.

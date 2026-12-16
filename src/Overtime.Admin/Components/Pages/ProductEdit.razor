@@ -1,5 +1,8 @@
 @page "/products/new"
 @page "/products/{Id:int}/edit"
+@using Overtime.Admin.Services.Catalog
+@using AdminBrandService = Overtime.Admin.Services.Catalog.AdminBrandService
+@using AdminProductService = Overtime.Admin.Services.Catalog.AdminProductService
 @rendermode InteractiveServer
 @inject AdminProductService ProductService
 @inject AdminBrandService BrandService

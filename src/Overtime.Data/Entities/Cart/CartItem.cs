@@ -1,4 +1,6 @@
-namespace Overtime.Data.Entities;
+using Overtime.Data.Entities.Catalog;
+
+namespace Overtime.Data.Entities.Cart;
 
 public class CartItem
 {

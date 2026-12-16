@@ -1,4 +1,4 @@
-namespace Overtime.Data.Entities;
+namespace Overtime.Data.Entities.Catalog;
 
 public class Brand
 {

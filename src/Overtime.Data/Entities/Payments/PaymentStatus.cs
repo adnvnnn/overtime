@@ -1,4 +1,4 @@
-namespace Overtime.Data.Entities;
+namespace Overtime.Data.Entities.Payments;
 
 public enum PaymentStatus
 {

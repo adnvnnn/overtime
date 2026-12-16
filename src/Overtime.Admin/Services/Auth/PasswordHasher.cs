@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace Overtime.Admin.Services;
+namespace Overtime.Admin.Services.Auth;
 
 public static class PasswordHasher
 {

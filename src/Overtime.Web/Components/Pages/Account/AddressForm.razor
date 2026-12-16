@@ -2,6 +2,7 @@
 @page "/account/address/{AddressId:int}"
 @attribute [Authorize]
 @using Microsoft.AspNetCore.Authorization
+@using Overtime.Web.Services.Users
 @inject AddressService AddressService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<AppStrings> Localizer

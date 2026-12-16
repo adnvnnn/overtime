@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Users;
 
 // Simple in-memory sliding-window limiter (single-instance app, resets on restart — fine at
 // this shop's scale). Used to cap OTP requests per IP so one client can't spam/enumerate

@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Orders;
 using Overtime.Web.Resources;
+using Overtime.Web.Services.Cart;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Orders;
 
 public record OrderLineItem(string ProductName, int Size, int Qty, long UnitPrice);
 public record OrderSummary(int Id, string OrderNumber, DateTime CreatedAt, long Total, OrderStatus Status, List<OrderLineItem> Items, string? AddressSummary);

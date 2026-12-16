@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
-using Overtime.Data.Entities;
+using Overtime.Data.Entities.Cart;
 
-namespace Overtime.Web.Services;
+namespace Overtime.Web.Services.Cart;
 
 public record CartLine(int CartItemId, int ProductId, string Name, string Category, long Price, string Swatch, string? Image, int Size, int Qty)
 {
@@ -153,6 +153,6 @@ public class CartService(IDbContextFactory<AppDbContext> dbFactory, CartContext 
     {
         var exists = await db.Carts.AnyAsync(c => c.Id == cartContext.CartId);
         if (!exists)
-            db.Carts.Add(new Cart { Id = cartContext.CartId, CreatedAt = DateTime.UtcNow });
+            db.Carts.Add(new Data.Entities.Cart.Cart { Id = cartContext.CartId, CreatedAt = DateTime.UtcNow });
     }
 }

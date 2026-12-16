@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Overtime.Data.Entities;
+using Overtime.Data.Entities.Users;
 
 namespace Overtime.Admin.Components.Pages;
 
