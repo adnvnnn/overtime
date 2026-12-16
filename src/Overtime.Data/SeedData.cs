@@ -53,7 +53,6 @@ public static class SeedData
 
     public static Brand[] GetBrands() =>
     [
-        new() { Id = 1, Name = "اورتایم", Slug = "overtime", LogoUrl = null, DisplayOrder = 0 },
         new() { Id = 2, Name = "Nike", Slug = "nike", LogoUrl = "assets/images/brands/nike-logo.svg", DisplayOrder = 1 },
         new() { Id = 3, Name = "Adidas", Slug = "adidas", LogoUrl = "assets/images/brands/adidas-logo.svg", DisplayOrder = 2 },
         new() { Id = 4, Name = "Air Jordan", Slug = "airjordan", LogoUrl = "assets/images/brands/airjordan-logo.svg", DisplayOrder = 3 },
@@ -78,7 +77,7 @@ public static class SeedData
         new() { Id = 23, Name = "Balenciaga", Slug = "balenciaga", LogoUrl = "assets/images/brands/balenciaga-logo.svg", DisplayOrder = 22 },
         new() { Id = 24, Name = "Louis Vuitton", Slug = "louis-vuitton", LogoUrl = "assets/images/brands/louis-vuitton-logo.svg", DisplayOrder = 23 },
         new() { Id = 25, Name = "Alexander McQueen", Slug = "alexander-macqueen", LogoUrl = "assets/images/brands/alexander-macqueen-logo.svg", DisplayOrder = 24 },
-        new() { Id = 26, Name = "Vico", Slug = "vico", LogoUrl = "assets/images/brands/vico-logo.svg", DisplayOrder = 25 },
+        new() { Id = 1, Name = "Vico", Slug = "vico", LogoUrl = "assets/images/brands/vico-logo.svg", DisplayOrder = 25 },
     ];
 
     public static Banner[] GetBanners() =>

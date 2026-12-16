@@ -22,62 +22,21 @@ namespace Overtime.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Overtime.Data.Entities.Address", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Cart.Cart", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Address1")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Address2")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("District")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsDefault")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("PhoneNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PostalCode")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Province")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("RecipientName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId", "IsDefault");
-
-                    b.ToTable("Addresses");
+                    b.ToTable("Carts");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.AdminUser", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Cart.CartItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -85,31 +44,29 @@ namespace Overtime.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<Guid>("CartId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("FullName")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Qty")
+                        .HasColumnType("int");
 
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .UseCollation("SQL_Latin1_General_CP1_CI_AS");
+                    b.Property<int>("Size")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Username")
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("CartId", "ProductId", "Size")
                         .IsUnique();
 
-                    b.ToTable("AdminUsers");
+                    b.ToTable("CartItems");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Banner", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Banner", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -225,7 +182,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Brand", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Brand", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -255,13 +212,6 @@ namespace Overtime.Data.Migrations
                     b.ToTable("Brands");
 
                     b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            DisplayOrder = 0,
-                            Name = "اورتایم",
-                            Slug = "overtime"
-                        },
                         new
                         {
                             Id = 2,
@@ -456,7 +406,7 @@ namespace Overtime.Data.Migrations
                         },
                         new
                         {
-                            Id = 26,
+                            Id = 1,
                             DisplayOrder = 25,
                             LogoUrl = "assets/images/brands/vico-logo.svg",
                             Name = "Vico",
@@ -464,51 +414,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Cart", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Carts");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.CartItem", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<Guid>("CartId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Qty")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Size")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("CartId", "ProductId", "Size")
-                        .IsUnique();
-
-                    b.ToTable("CartItems");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.Category", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -572,116 +478,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Order", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AddressId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("CartId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("OrderNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<long>("Total")
-                        .HasColumnType("bigint");
-
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AddressId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Orders");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.OrderItem", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("OrderId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ProductName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Qty")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Size")
-                        .HasColumnType("int");
-
-                    b.Property<long>("UnitPrice")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("OrderId");
-
-                    b.ToTable("OrderItems");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.OtpCode", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Attempts")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("ConsumedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("PhoneNumber")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PhoneNumber", "CreatedAt");
-
-                    b.ToTable("OtpCodes");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.Product", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -818,7 +615,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductCategory", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductCategory", b =>
                 {
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
@@ -865,7 +662,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductImage", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductImage", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1018,7 +815,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductSize", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductSize", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1297,7 +1094,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductSpec", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductSpec", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1520,7 +1317,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductUsage", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductUsage", b =>
                 {
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
@@ -1567,7 +1364,7 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Review", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Review", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1600,7 +1397,7 @@ namespace Overtime.Data.Migrations
                     b.ToTable("Reviews");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Usage", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Usage", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1652,7 +1449,203 @@ namespace Overtime.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.User", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Orders.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AddressId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("CartId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("OrderNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Total")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Orders.OrderItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Qty")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Size")
+                        .HasColumnType("int");
+
+                    b.Property<long>("UnitPrice")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("OrderItems");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Users.Address", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address1")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Address2")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("District")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Province")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RecipientName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "IsDefault");
+
+                    b.ToTable("Addresses");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Users.AdminUser", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .UseCollation("SQL_Latin1_General_CP1_CI_AS");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("AdminUsers");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Users.OtpCode", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ConsumedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PhoneNumber", "CreatedAt");
+
+                    b.ToTable("OtpCodes");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Users.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1679,26 +1672,15 @@ namespace Overtime.Data.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Address", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Cart.CartItem", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.User", "User")
-                        .WithMany("Addresses")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.CartItem", b =>
-                {
-                    b.HasOne("Overtime.Data.Entities.Cart", null)
+                    b.HasOne("Overtime.Data.Entities.Cart.Cart", null)
                         .WithMany("Items")
                         .HasForeignKey("CartId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Overtime.Data.Entities.Product", "Product")
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1707,35 +1689,9 @@ namespace Overtime.Data.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Order", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Product", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Address", "Address")
-                        .WithMany()
-                        .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.HasOne("Overtime.Data.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.NoAction);
-
-                    b.Navigation("Address");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.OrderItem", b =>
-                {
-                    b.HasOne("Overtime.Data.Entities.Order", null)
-                        .WithMany("Items")
-                        .HasForeignKey("OrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.Product", b =>
-                {
-                    b.HasOne("Overtime.Data.Entities.Brand", "Brand")
+                    b.HasOne("Overtime.Data.Entities.Catalog.Brand", "Brand")
                         .WithMany("Products")
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1744,72 +1700,72 @@ namespace Overtime.Data.Migrations
                     b.Navigation("Brand");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductCategory", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductCategory", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Category", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Category", null)
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Overtime.Data.Entities.Product", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", null)
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductImage", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductImage", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Product", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", null)
                         .WithMany("Images")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductSize", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductSize", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Product", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", null)
                         .WithMany("Sizes")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductSpec", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductSpec", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Product", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", null)
                         .WithMany("Specs")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.ProductUsage", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.ProductUsage", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Product", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", null)
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Overtime.Data.Entities.Usage", null)
+                    b.HasOne("Overtime.Data.Entities.Catalog.Usage", null)
                         .WithMany()
                         .HasForeignKey("UsageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Review", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Review", b =>
                 {
-                    b.HasOne("Overtime.Data.Entities.Product", "Product")
+                    b.HasOne("Overtime.Data.Entities.Catalog.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Overtime.Data.Entities.User", "User")
+                    b.HasOne("Overtime.Data.Entities.Users.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1820,22 +1776,54 @@ namespace Overtime.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Brand", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Orders.Order", b =>
+                {
+                    b.HasOne("Overtime.Data.Entities.Users.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Overtime.Data.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Address");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Orders.OrderItem", b =>
+                {
+                    b.HasOne("Overtime.Data.Entities.Orders.Order", null)
+                        .WithMany("Items")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Users.Address", b =>
+                {
+                    b.HasOne("Overtime.Data.Entities.Users.User", "User")
+                        .WithMany("Addresses")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Cart.Cart", b =>
+                {
+                    b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Brand", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.Cart", b =>
-                {
-                    b.Navigation("Items");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.Order", b =>
-                {
-                    b.Navigation("Items");
-                });
-
-            modelBuilder.Entity("Overtime.Data.Entities.Product", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Catalog.Product", b =>
                 {
                     b.Navigation("Images");
 
@@ -1844,7 +1832,12 @@ namespace Overtime.Data.Migrations
                     b.Navigation("Specs");
                 });
 
-            modelBuilder.Entity("Overtime.Data.Entities.User", b =>
+            modelBuilder.Entity("Overtime.Data.Entities.Orders.Order", b =>
+                {
+                    b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("Overtime.Data.Entities.Users.User", b =>
                 {
                     b.Navigation("Addresses");
                 });

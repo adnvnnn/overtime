@@ -785,6 +785,7 @@
     display: flex; gap: 8px; justify-content: center;
   }
   .carousel-dots .dot{
+    padding: 0; flex-shrink: 0;
     width: 10px; height: 10px; border-radius: 50%; border: none;
     background: var(--line); cursor: pointer;
     transition: background .15s ease, transform .15s ease;
