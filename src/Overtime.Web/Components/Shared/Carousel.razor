@@ -66,6 +66,8 @@
         _maxIndex = Math.Max(0, _products.Count - 1);
     }
 
+    private bool _reducedMotion;
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender && _products.Count > 0)
@@ -73,6 +75,7 @@
             _dotNetRef = DotNetObjectReference.Create(this);
             _carouselHandle = await JS.InvokeAsync<IJSObjectReference>("overtimeCarousel.attach", _trackRef, _dotNetRef);
 
+            _reducedMotion = await JS.InvokeAsync<bool>("overtimeReducedMotion");
             RestartAutoScroll();
         }
     }
@@ -155,6 +158,8 @@
 
     private void RestartAutoScroll()
     {
+        if (_reducedMotion)
+            return;
         _autoScrollCts?.Cancel();
         _autoScrollCts?.Dispose();
         _autoScrollCts = new CancellationTokenSource();

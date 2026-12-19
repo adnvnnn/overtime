@@ -416,4 +416,6 @@
   <data name="Reconnect_ResumeFailed" xml:space="preserve"><value>از سرگیری نشست ممکن نشد.</value></data>
   <data name="Reconnect_ResumeFailedHint" xml:space="preserve"><value>لطفاً دوباره تلاش کنید یا صفحه را بازخوانی کنید.</value></data>
   <data name="Reconnect_ResumeBtn" xml:space="preserve"><value>از سرگیری</value></data>
+  <data name="Home_Pause" xml:space="preserve"><value>توقف پخش خودکار</value></data>
+  <data name="Home_Play" xml:space="preserve"><value>ادامه پخش خودکار</value></data>
 </root>

@@ -5,16 +5,11 @@
 
 <NavBar />
 
-<main>
+<main aria-busy="@(_isNavigating ? "true" : "false")">
+    @Body
     @if (_isNavigating)
     {
-        <div class="content-loader" role="status" aria-live="polite" aria-label="@Localizer["Common_Loading"]">
-            <div class="content-loader-spinner"></div>
-        </div>
-    }
-    else
-    {
-        @Body
+        <div class="content-loader" role="status" aria-label="@Localizer["Common_Loading"]"></div>
     }
 </main>
 

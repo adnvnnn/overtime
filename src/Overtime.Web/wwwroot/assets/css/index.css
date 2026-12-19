@@ -346,21 +346,41 @@
     display:flex; align-items:center; gap:8px;
   }
   .hero-art .badge b{ color: var(--accent-2); font-variant-numeric: tabular-nums; }
-  .hero-dots{
-    position:absolute; bottom: 18px; inset-inline: 0; z-index: 2;
-    display:flex; gap:8px; justify-content:center;
+  .hero-controls{
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; padding:4px; border-radius:50px;
+    background:var(--surface); color:var(--ink-soft); box-shadow:var(--shadow);
+    border:1px solid var(--line); font-size:14px; font-variant-numeric:tabular-nums;
   }
-  /* hero-art's background is fixed solid white regardless of theme, so its dots
-     use fixed light-mode colors too instead of following --ink/--accent — the
-     dark-mode --ink/--accent values would otherwise wash out against that
-     always-white background. */
-  .hero-dots .dot{
-    width: 8px; height: 8px; border-radius: 50%; border: none; padding:0;
-    background: rgba(23, 20, 29, 0.25);
-    cursor:pointer; transition: background .15s ease, transform .15s ease;
+  .hero-controls button{
+    direction:ltr;
+    display:grid; place-items:center; width:40px; height:40px;
+    background:transparent; border:none; border-radius:50%; color:inherit; cursor:pointer;
   }
-  .hero-dots .dot.active{ background: #6c2fd6; transform: scale(1.25); }
-  .hero-dots .dot:hover{ background: #6c2fd6; }
+  .hero-controls button:hover{ background:var(--surface-2); }
+  .hero-controls button:first-child{ background:var(--accent); color:var(--accent-ink); }
+  .hero-controls span{ min-width:54px; text-align:center; white-space:nowrap; }
+  .hero-controls b{ color:var(--accent); font-size:17px; }
+  .hero{
+    background:radial-gradient(ellipse at 18% 48%, color-mix(in srgb,var(--accent) 13%,transparent), transparent 58%);
+  }
+  .hero h1 span{
+    background:linear-gradient(transparent 76%,color-mix(in srgb,var(--accent) 15%,transparent) 76% 91%,transparent 91%);
+  }
+  .hero-stats{
+    width:fit-content; padding:16px 0; border-block:1px solid var(--line);
+  }
+  .hero-stats div + div{ border-inline-start:1px solid var(--line); padding-inline-start:24px; }
+  .hero-stats div span{ color:var(--ink-soft); }
+  @media (max-width:900px){
+    .hero{ padding:32px 0; text-align:center; }
+    .hero .wrap{ gap:28px; }
+    .hero .actions,.hero .eyebrow{ justify-content:center; }
+    .hero-lede,.hero-stats,.hero-art{ margin-inline:auto; }
+    .hero-art{ width:min(100%,520px); }
+    .hero .actions{ margin-top:20px; gap:8px; }
+    .hero .actions .btn{ padding-inline:14px; }
+  }
   @media (prefers-reduced-motion: reduce){
     .hero-slide{ transition: none; }
   }
@@ -804,17 +824,14 @@
      content area still reads as substantial/"page-sized" rather than a
      thin sliver, with a small centered spinner. */
   .content-loader{
-    min-height: 100vh; min-height: 100dvh;
-    display: flex; align-items: center; justify-content: center;
+    position:fixed; inset:0 0 auto; height:4px; z-index:200; pointer-events:none;
+    background:var(--surface-2); overflow:hidden;
   }
-  .content-loader-spinner{
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 3px solid var(--line); border-inline-start-color: var(--accent);
-    animation: content-loader-spin .7s linear infinite;
+  .content-loader::before{
+    content:""; display:block; width:100%; height:100%; background:var(--accent);
+    transform-origin:right; animation:progress-load 2.2s ease-out forwards;
   }
-  @media (prefers-reduced-motion: reduce){ .content-loader-spinner{ animation: none; } }
-  @keyframes content-loader-spin{ to{ transform: rotate(360deg); } }
-
+  @keyframes progress-load{ from{ transform:scaleX(.05); } to{ transform:scaleX(.92); } }
   /* ---------- Toast ---------- */
   .toast{
     position: fixed; bottom: 26px; left:50%; transform: translateX(-50%) translateY(20px);

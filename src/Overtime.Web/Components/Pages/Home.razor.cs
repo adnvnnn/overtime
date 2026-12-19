@@ -22,6 +22,7 @@ public partial class Home
 
     private List<Banner> _heroBanners = [];
     private int _heroIndex = 0;
+    private bool _heroPaused;
     private CancellationTokenSource? _heroSlideCts;
     private ElementReference _heroSlidesRef;
     private DotNetObjectReference<Home>? _heroDotNetRef;
@@ -54,6 +55,9 @@ public partial class Home
             _heroDotNetRef = DotNetObjectReference.Create(this);
             _heroGalleryHandle = await JS.InvokeAsync<IJSObjectReference>("overtimeGallery.attach", _heroSlidesRef, _heroDotNetRef);
 
+            _heroPaused = await JS.InvokeAsync<bool>("overtimeReducedMotion");
+            if (_heroPaused)
+                StateHasChanged();
             _heroSlideCts = new CancellationTokenSource();
             _ = RunHeroAutoSlideAsync(_heroSlideCts.Token);
         }
@@ -66,7 +70,7 @@ public partial class Home
             while (!token.IsCancellationRequested)
             {
                 await Task.Delay(4500, token);
-                if (_heroBanners.Count == 0)
+                if (_heroPaused || _heroBanners.Count < 2)
                     continue;
                 _heroIndex = (_heroIndex + 1) % _heroBanners.Count;
                 await InvokeAsync(StateHasChanged);

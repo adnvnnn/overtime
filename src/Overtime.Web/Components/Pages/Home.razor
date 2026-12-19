@@ -44,16 +44,24 @@
                     </a>
                 }
             </div>
-            <div class="hero-dots">
-                @for (int i = 0; i < _heroBanners.Count; i++)
-                {
-                    var index = i;
-                    <button type="button" class="dot @(_heroIndex == index ? "active" : "")"
-                            @onclick="() => GoToHeroSlide(index)"
-                            aria-label="@Localizer["Home_HeroGoToSlideAria", index + 1]">
+            @if (_heroBanners.Count > 1)
+            {
+                <div class="hero-controls">
+                    <button type="button" @onclick="() => _heroPaused = !_heroPaused"
+                            aria-label="@Localizer[_heroPaused ? "Home_Play" : "Home_Pause"]">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="@(_heroPaused ? "M3 1L15 8L3 15Z" : "M3 2H6V14H3ZM10 2H13V14H10Z")"/>
+                        </svg>
                     </button>
-                }
-            </div>
+                    <button type="button" aria-label="@Localizer["PDP_PrevImage"]"
+                            @onclick="() => GoToHeroSlide((_heroIndex + _heroBanners.Count - 1) % _heroBanners.Count)">❯</button>
+                    <span dir="ltr" aria-live="@(_heroPaused ? "polite" : "off")">
+                        <b>@((_heroIndex + 1).ToFa())</b> / @_heroBanners.Count.ToFa()
+                    </span>
+                    <button type="button" aria-label="@Localizer["PDP_NextImage"]"
+                            @onclick="() => GoToHeroSlide((_heroIndex + 1) % _heroBanners.Count)">❮</button>
+                </div>
+            }
         </div>
     </div>
 </section>
