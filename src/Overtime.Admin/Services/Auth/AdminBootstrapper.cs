@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Overtime.Data;
 using Overtime.Data.Entities.Users;
 
