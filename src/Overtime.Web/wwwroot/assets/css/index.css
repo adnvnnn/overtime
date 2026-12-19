@@ -411,7 +411,8 @@
     display:inline-flex; align-items:center; gap:10px; color: var(--ink-soft);
     margin-inline-end: 48px;
   }
-  .ticker .track span::before{ content:"●"; color: var(--accent); font-size: 8px; }
+  .ticker .track svg{ width:22px; height:22px; color:var(--accent); }
+  .ticker .track span:nth-child(odd) svg{ fill:#ff873e; color:#281939; }
   @keyframes scroll-rtl{
     from{ transform: translateX(0); }
     to{ transform: translateX(20%); }

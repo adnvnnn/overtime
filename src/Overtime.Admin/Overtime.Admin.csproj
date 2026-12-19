@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Overtime.Data\Overtime.Data.csproj" />
+    <Content Include="../Overtime.Web/wwwroot/assets/css/streetball.css" Link="wwwroot/assets/css/streetball.css" />
   </ItemGroup>
 
   <PropertyGroup>
