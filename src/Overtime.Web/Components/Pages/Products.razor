@@ -22,7 +22,7 @@
                 <p class="eyebrow">@Localizer["Products_Eyebrow"]</p>
                 <h1>@Localizer["Products_Heading"]</h1>
             </div>
-            <p class="lede">@_countText</p>
+            <p class="lede" role="status">@_countText</p>
         </div>
 
         <div class="catalog-toolbar">
@@ -33,22 +33,28 @@
             <div class="filter-tabs" role="group" aria-label="@Localizer["Products_CategoryFilterAria"]">
                 @foreach (var tab in _tabs)
                 {
-                    <button type="button" class="filter-tab @(_category == tab.Value ? "active" : "")" @onclick="() => SetCategory(tab.Value)">@tab.Label</button>
+                    <button type="button" class="filter-tab @(_category == tab.Value ? "active" : "")" aria-pressed="@(_category == tab.Value ? "true" : "false")" @onclick="() => SetCategory(tab.Value)">@tab.Label</button>
                 }
             </div>
-            <select class="brand-select" aria-label="@Localizer["Products_BrandFilterAria"]" value="@_brandSlug" @onchange="OnBrandChange">
-                <option value="">@Localizer["Products_AllBrandsOption"]</option>
-                @foreach (var brand in _allBrands)
-                {
-                    <option value="@brand.Slug">@brand.Name</option>
-                }
-            </select>
-            <select class="sort-select" aria-label="@Localizer["Products_SortAria"]" value="@_sort" @onchange="OnSortChange">
-                <option value="default">@Localizer["Products_SortDefault"]</option>
-                <option value="price-asc">@Localizer["Products_SortPriceAsc"]</option>
-                <option value="price-desc">@Localizer["Products_SortPriceDesc"]</option>
-                <option value="name">@Localizer["Products_SortName"]</option>
-            </select>
+            <label class="catalog-choice">
+                <span>@Localizer["Products_BrandFilterAria"]</span>
+                <select class="brand-select" value="@(_brandSlug ?? "")" @onchange="OnBrandChange">
+                    <option value="">@Localizer["Products_AllBrandsOption"]</option>
+                    @foreach (var brand in _allBrands)
+                    {
+                        <option value="@brand.Slug">@brand.Name</option>
+                    }
+                </select>
+            </label>
+            <label class="catalog-choice">
+                <span>@Localizer["Products_SortAria"]</span>
+                <select class="sort-select" value="@_sort" @onchange="OnSortChange">
+                    <option value="default">@Localizer["Products_SortDefault"]</option>
+                    <option value="price-asc">@Localizer["Products_SortPriceAsc"]</option>
+                    <option value="price-desc">@Localizer["Products_SortPriceDesc"]</option>
+                    <option value="name">@Localizer["Products_SortName"]</option>
+                </select>
+            </label>
             <div class="price-filter">
                 <div class="price-filter-values">
                     <span>@((_minPrice ?? _priceBounds.Min).ToFa()) @Localizer["Common_Toman"]</span>
@@ -70,12 +76,15 @@
                 <input type="checkbox" checked="@_inStockOnly" @onchange="OnInStockChange" />
                 <span>@Localizer["Products_InStockOnlyLabel"]</span>
             </label>
+            <button type="button" class="reset-catalog" disabled="@(!HasFilters)" @onclick="ResetFilters">
+                @Localizer["Products_ClearFilters"]
+            </button>
         </div>
 
         <div class="products">
             @foreach (var product in _products)
             {
-                <ProductCard Product="product" />
+                <ProductCard @key="product.Id" Product="product" />
             }
         </div>
 

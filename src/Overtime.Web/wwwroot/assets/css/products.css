@@ -36,13 +36,6 @@
 .filter-tab:hover{ border-color: var(--accent); color: var(--ink); }
 .filter-tab.active{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-.sort-select, .brand-select{
-  border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink);
-  padding: 10px 16px; font-family: inherit; font-size: 13px; font-weight:700; cursor:pointer;
-  flex: none;
-}
-.brand-select{ margin-inline-start: auto; }
-
 .price-filter{
   display:flex; flex-direction:column; gap:8px; flex: none; width:220px;
 }
@@ -92,8 +85,66 @@
 .catalog-empty .ic{ width:40px; height:40px; opacity:.5; }
 .catalog-empty p{ font-size: 15px; }
 
-@media (max-width: 640px){
-  .catalog-toolbar{ flex-direction:column; align-items:stretch; }
-  .sort-select, .brand-select{ margin-inline-start: 0; width:100%; }
-  .price-filter{ width:100%; }
+.catalog-toolbar {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px 16px;
+}
+.catalog-toolbar .search-box { grid-column:span 2; min-height:48px; align-self:end; border-radius:14px; }
+.filter-tabs { grid-area:2 / 1 / 3 / -1; padding-bottom:16px; border-bottom:1px solid var(--line); }
+.catalog-toolbar .price-filter { grid-column:span 2; width:100%; }
+.catalog-choice { position:relative; display:grid; gap:6px; }
+.catalog-choice > span { font-size:12px; color:var(--ink-soft); font-weight:700; }
+.catalog-choice select {
+  appearance:none; width:100%; min-width:0; height:48px; font:inherit; font-weight:700;
+  font-size:14px; color:var(--ink); background:var(--surface); border:1px solid var(--line);
+  border-radius:14px; padding-inline:14px 42px; cursor:pointer; text-overflow:ellipsis;
+  transition:border-color .18s,box-shadow .18s;
+}
+.catalog-choice::after {
+  content:""; position:absolute; inset-inline-end:18px; bottom:21px; width:8px; height:8px;
+  border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg);
+  transition:transform .22s; pointer-events:none;
+}
+.catalog-choice:has(select:open)::after { transform:translateY(4px) rotate(225deg); }
+.catalog-choice select:is(:hover,:focus),.catalog-choice select:has(option:checked:not(:first-child)) {
+  border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.catalog-choice option { background:var(--surface); color:var(--ink); }
+/* Keep the platform picker where customizable selects are unavailable. */
+@supports (appearance:base-select) {
+  .catalog-choice select,.catalog-choice select::picker(select) { appearance:base-select; }
+  .catalog-choice select { align-items:center; }
+  .catalog-choice select::picker-icon { display:none; }
+  .catalog-choice select::picker(select) {
+    direction:rtl; margin-block:6px; padding:6px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); border-radius:16px; box-shadow:var(--shadow);
+    max-height:min(320px,50dvh); overflow:auto;
+  }
+  .catalog-choice option {
+    display:flex; align-items:center; gap:10px; padding:12px; border-radius:10px;
+    font:inherit; cursor:pointer; overflow-wrap:anywhere;
+  }
+  .catalog-choice option:is(:hover,:focus-visible) { background:var(--surface-2); }
+  .catalog-choice option:checked { background:var(--accent); color:var(--accent-ink); }
+  @media (prefers-reduced-motion:no-preference) {
+    .catalog-choice select:open::picker(select) { animation:picker-in .18s ease-out; }
+    @keyframes picker-in { from { opacity:0; translate:0 -5px; } }
+  }
+}
+.stock-filter { justify-content:center; min-height:44px; }
+.stock-filter input { width:20px; height:20px; }
+.reset-catalog { font:inherit; font-size:13px; font-weight:700; min-height:44px; cursor:pointer;
+  color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:14px; }
+.reset-catalog:disabled { color:var(--muted); cursor:default; }
+.reset-catalog:enabled:hover { background:var(--surface-2); }
+@media (max-width:800px) {
+  .catalog-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; }
+  .catalog-toolbar .filter-tabs { grid-row:3; }
+  .catalog-choice select { padding-inline:10px 30px; font-size:13px; }
+  .catalog-choice::after { inset-inline-end:12px; }
+}
+@media (forced-colors:active) {
+  .catalog-choice select { appearance:auto; }
+  .catalog-choice::after { display:none; }
 }

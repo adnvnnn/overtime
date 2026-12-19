@@ -28,6 +28,9 @@ public partial class Products
     private string _countText = "";
     private string? _brandSlug;
     private List<Brand> _allBrands = [];
+    private int _requestId;
+    private bool HasFilters => _category != "all" || _query.Length > 0 || _sort != "default"
+        || _brandSlug != null || _inStockOnly || _minPrice.HasValue || _maxPrice.HasValue;
 
     private string MinPercent => FormatPercent(_minPrice ?? _priceBounds.Min);
     private string MaxPercent => FormatPercent(_maxPrice ?? _priceBounds.Max);
@@ -50,18 +53,23 @@ public partial class Products
         _priceBounds = await ProductService.GetPriceBoundsAsync();
         _allBrands = await BrandService.GetAllAsync();
 
-        if (!string.IsNullOrEmpty(CatQuery) && _tabs.Any(t => t.Value == CatQuery))
-            _category = CatQuery;
+    }
 
-        if (!string.IsNullOrEmpty(BrandQuery) && _allBrands.Any(b => b.Slug == BrandQuery))
-            _brandSlug = BrandQuery;
-
+    protected override async Task OnParametersSetAsync()
+    {
+        _category = _tabs.FirstOrDefault(t => t.Value == CatQuery).Value ?? "all";
+        _brandSlug = _allBrands.FirstOrDefault(b => b.Slug == BrandQuery)?.Slug;
         await Refresh();
     }
 
     private async Task Refresh()
     {
-        _products = await ProductService.GetCatalogAsync(_category, _query, _sort, _minPrice, _maxPrice, _inStockOnly, _brandSlug);
+        var requestId = ++_requestId;
+        var results = await ProductService.GetCatalogAsync(_category, _query, _sort, _minPrice, _maxPrice, _inStockOnly, _brandSlug);
+        if (requestId != _requestId)
+            return;
+
+        _products = results;
         _countText = Localizer["Products_CountText", _products.Count.ToFa(), _totalCount.ToFa()].Value;
     }
 
