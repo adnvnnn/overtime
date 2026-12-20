@@ -33,7 +33,7 @@ main:has(> .hero)::before {
 }
 .admin-content[data-page="products"] { --page-art:url("../images/motifs/tags.svg"); }
 .admin-content[data-page^="products/"] { --page-art:url("../images/motifs/shoe.svg"); }
-main:not(.admin-content)[data-page="products"] { --page-art:url("../images/motifs/shoebox.svg"); }
+main:not(.admin-content)[data-page="products"] { --page-art:url("../images/motifs/sneaker-lineup.svg"); }
 main[data-page^="product/"] { --page-art:url("../images/motifs/tread.svg"); }
 main[data-page="about"], main[data-page^="account/address/"] { --page-art:url("../images/motifs/map.svg"); }
 main[data-page="account"], .admin-content[data-page="customers"] { --page-art:url("../images/motifs/profile.svg"); }

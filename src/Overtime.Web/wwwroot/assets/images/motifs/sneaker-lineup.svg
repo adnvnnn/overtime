@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" stroke="#945aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(10 10) rotate(-12 150 150)">
+    <!-- Shop canopy and glass display -->
+    <path d="M30 92 51 43h198l21 49v5a24 24 0 0 1-48 0 24 24 0 0 1-48 0 24 24 0 0 1-48 0 24 24 0 0 1-48 0 24 24 0 0 1-48 0Z"/>
+    <path d="M78 97v-5l12-49m36 54v-5l4-49m44 54v-5l-4-49m52 54v-5l-12-49M44 120v132h212V120M32 252h236M44 230h212"/>
+    <path d="m62 156 17-17m-17 32 10-10m151 3 15-15"/>
+    <!-- Single sneaker on the display shelf -->
+    <path d="M85 203l8-43q22 17 42-6l9-10 41 32 23 5q13 3 13 18-4 12-34 12H93q-8 0-8-8Z"/>
+    <path d="M87 195h96q23 0 36-6M92 173q19 4 25 22m35-43-9 9m20 0-9 9m20 0-9 9M79 218h148"/>
+  </g>
+</svg>
