@@ -62,21 +62,29 @@
                     <option value="name">@Localizer["Products_SortName"]</option>
                 </select>
             </label>
-            <div class="price-filter">
-                <div class="price-filter-values">
-                    <span>@((_minPrice ?? _priceBounds.Min).ToFa()) @Localizer["Common_Toman"]</span>
-                    <span class="price-filter-sep">@Localizer["Products_PriceRangeSep"]</span>
-                    <span>@((_maxPrice ?? _priceBounds.Max).ToFa()) @Localizer["Common_Toman"]</span>
+            <div class="price-filter" role="group" aria-labelledby="price-heading">
+                <div class="price-heading">
+                    <span id="price-heading">@Localizer["Products_PriceRange"] (@Localizer["Common_Toman"])</span>
+                    @if (_minPrice.HasValue || _maxPrice.HasValue)
+                    {
+                        <button type="button" @onclick="ResetPrice" aria-label="@Localizer["Products_ResetPrice"]" title="@Localizer["Products_ResetPrice"]">×</button>
+                    }
                 </div>
-                <div class="price-slider" style="--min-percent:@MinPercent; --max-percent:@MaxPercent;">
-                    <div class="price-slider-track"></div>
-                    <div class="price-slider-range"></div>
-                    <input type="range" class="range-min" min="@_priceBounds.Min" max="@_priceBounds.Max" step="10000"
-                           value="@(_minPrice ?? _priceBounds.Min)" @oninput="OnMinRangeInput" @onchange="OnPriceRangeCommit"
-                           aria-label="@Localizer["Products_MinPriceAria"]" />
-                    <input type="range" class="range-max" min="@_priceBounds.Min" max="@_priceBounds.Max" step="10000"
-                           value="@(_maxPrice ?? _priceBounds.Max)" @oninput="OnMaxRangeInput" @onchange="OnPriceRangeCommit"
-                           aria-label="@Localizer["Products_MaxPriceAria"]" />
+                <div class="price-control">
+                    <bdi class="price-value" dir="ltr">@((_minPrice ?? _priceBounds.Min).ToFa())</bdi>
+                    <bdi class="price-value" dir="ltr">@((_maxPrice ?? _priceBounds.Max).ToFa())</bdi>
+                    @if (_priceBounds.Max > _priceBounds.Min)
+                    {
+                        <div class="price-slider" dir="rtl" style="--min-percent:@MinPercent; --max-percent:@MaxPercent;">
+                            <div class="price-slider-track"><div class="price-slider-range"></div></div>
+                            <input type="range" class="range-min" style="@(_minPrice == _priceBounds.Max ? "z-index:2" : null)" min="@_priceBounds.Min" max="@_priceBounds.Max" step="@PriceStep"
+                                   @bind:get="(_minPrice ?? _priceBounds.Min)" @bind:set="OnMinRangeInput" @bind:event="oninput" @onchange="OnPriceRangeCommit"
+                                   aria-label="@Localizer["Products_MinPriceAria"]" />
+                            <input type="range" class="range-max" min="@_priceBounds.Min" max="@_priceBounds.Max" step="@PriceStep"
+                                   @bind:get="(_maxPrice ?? _priceBounds.Max)" @bind:set="OnMaxRangeInput" @bind:event="oninput" @onchange="OnPriceRangeCommit"
+                                   aria-label="@Localizer["Products_MaxPriceAria"]" />
+                        </div>
+                    }
                 </div>
             </div>
             <label class="stock-filter">

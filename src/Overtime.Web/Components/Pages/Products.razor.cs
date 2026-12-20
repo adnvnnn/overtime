@@ -36,6 +36,7 @@ public partial class Products
     private bool HasFilters => _usage != null || _category != "all" || _query.Length > 0 || _sort != "default"
         || _brandSlug != null || _inStockOnly || _minPrice.HasValue || _maxPrice.HasValue;
 
+    private long PriceStep => (_priceBounds.Max - _priceBounds.Min) % 10000 == 0 ? 10000 : 1;
     private string MinPercent => FormatPercent(_minPrice ?? _priceBounds.Min);
     private string MaxPercent => FormatPercent(_maxPrice ?? _priceBounds.Max);
 
@@ -99,16 +100,16 @@ public partial class Products
         await Refresh();
     }
 
-    private void OnMinRangeInput(ChangeEventArgs e)
-    {
-        if (long.TryParse(e.Value?.ToString(), out var value))
-            _minPrice = Math.Min(value, _maxPrice ?? _priceBounds.Max);
-    }
+    private void OnMinRangeInput(long value) =>
+        _minPrice = value <= _priceBounds.Min ? null : Math.Min(value, _maxPrice ?? _priceBounds.Max);
 
-    private void OnMaxRangeInput(ChangeEventArgs e)
+    private void OnMaxRangeInput(long value) =>
+        _maxPrice = value >= _priceBounds.Max ? null : Math.Max(value, _minPrice ?? _priceBounds.Min);
+
+    private async Task ResetPrice()
     {
-        if (long.TryParse(e.Value?.ToString(), out var value))
-            _maxPrice = Math.Max(value, _minPrice ?? _priceBounds.Min);
+        _minPrice = _maxPrice = null;
+        await Refresh();
     }
 
     private async Task OnPriceRangeCommit() => await Refresh();

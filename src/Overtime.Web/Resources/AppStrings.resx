@@ -442,4 +442,6 @@
   <data name="Checkout_OnlineGateway" xml:space="preserve"><value>پرداخت آنلاین</value></data>
   <data name="Checkout_MethodRequired" xml:space="preserve"><value>روش ارسال و پرداخت را انتخاب کنید.</value></data>
   <data name="Checkout_ShippingNote" xml:space="preserve"><value>هزینه ارسال در جمع کالاها محاسبه نشده است.</value></data>
+  <data name="Products_PriceRange" xml:space="preserve"><value>محدوده قیمت</value></data>
+  <data name="Products_ResetPrice" xml:space="preserve"><value>حذف محدودیت قیمت</value></data>
 </root>
