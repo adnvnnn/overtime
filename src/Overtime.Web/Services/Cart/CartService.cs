@@ -15,12 +15,6 @@ public class CartService(IDbContextFactory<AppDbContext> dbFactory, CartContext 
 
     public bool IsDrawerOpen { get; private set; }
 
-    public void OpenDrawer()
-    {
-        IsDrawerOpen = true;
-        Changed?.Invoke();
-    }
-
     public void CloseDrawer()
     {
         IsDrawerOpen = false;

@@ -98,7 +98,7 @@
                 <Icon Name="sun" Class="ic ic-sun" />
                 <Icon Name="moon" Class="ic ic-moon" />
             </button>
-            <button class="cart-btn" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" aria-label="@Localizer["Common_Cart"]" @onclick="ToggleCart">
+            <button class="cart-btn" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="@(CartService.IsDrawerOpen ? "true" : "false")" aria-label="@Localizer["Common_Cart"]" @onclick="ToggleCart">
                 <Icon Name="shopping-cart" Class="ic" />
                 <span class="cart-count" data-empty="@(_count == 0 ? "true" : "false")">@_count.ToFa()</span>
             </button>

@@ -152,7 +152,6 @@ public partial class ProductDetail
         ToastService.ShowMessage(added < _qty
             ? Localizer["PDP_PartialAdd", added.ToFa(), Product.Name].Value
             : Localizer["ProductCard_AddedToCart", Product.Name].Value);
-        CartService.OpenDrawer();
     }
 
     private void ExtractUserId()

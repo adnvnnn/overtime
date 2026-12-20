@@ -1,6 +1,7 @@
 @using Overtime.Data.Entities.Catalog
 @using Overtime.Web.Services.Cart
 @inject CartService CartService
+@inject ToastService Toast
 @inject Overtime.Web.Services.Catalog.ProductService Catalog
 @inject IJSRuntime JS
 @inject IStringLocalizer<AppStrings> Localizer
@@ -105,7 +106,7 @@
                 return;
             }
             await JS.InvokeVoidAsync("overtimeSizeDialog.close", _dialog);
-            CartService.OpenDrawer();
+            Toast.ShowMessage(Localizer["ProductCard_AddedToCart", Product.Name].Value);
         }
         finally { _busy = false; }
     }

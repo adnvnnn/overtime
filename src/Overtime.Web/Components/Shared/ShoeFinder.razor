@@ -133,7 +133,7 @@
         try
         {
             if (await Cart.AddItemAsync(item.Id, size, 1) > 0)
-                Cart.OpenDrawer();
+                Toast.ShowMessage(Localizer["ProductCard_AddedToCart", item.Name].Value);
             else
                 Toast.ShowMessage(Localizer["PDP_InsufficientStock"].Value);
         }
