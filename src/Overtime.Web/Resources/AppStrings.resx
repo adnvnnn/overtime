@@ -325,9 +325,9 @@
   <data name="AddressForm_PhoneLabel" xml:space="preserve"><value>شماره تلفن *</value></data>
   <data name="AddressForm_PhonePlaceholder" xml:space="preserve"><value>۰۹xxxxxxxxx</value></data>
   <data name="AddressForm_ProvinceLabel" xml:space="preserve"><value>استان *</value></data>
-  <data name="AddressForm_ProvincePlaceholder" xml:space="preserve"><value>استان</value></data>
+  <data name="AddressForm_ProvincePlaceholder" xml:space="preserve"><value>استان را انتخاب کنید</value></data>
   <data name="AddressForm_CityLabel" xml:space="preserve"><value>شهر *</value></data>
-  <data name="AddressForm_CityPlaceholder" xml:space="preserve"><value>شهر</value></data>
+  <data name="AddressForm_CityPlaceholder" xml:space="preserve"><value>شهر را انتخاب کنید</value></data>
   <data name="AddressForm_DistrictLabel" xml:space="preserve"><value>منطقه *</value></data>
   <data name="AddressForm_DistrictPlaceholder" xml:space="preserve"><value>منطقه</value></data>
   <data name="AddressForm_Address1Label" xml:space="preserve"><value>آدرس *</value></data>
@@ -429,4 +429,17 @@
   <data name="Finder_Empty" xml:space="preserve"><value>این سایز تمام شده. سایز دیگری انتخاب کن.</value></data>
   <data name="Usage_Heading" xml:space="preserve"><value>کتونی‌های {0}</value></data>
   <data name="Finder_Size" xml:space="preserve"><value>سایز</value></data>
+  <data name="Size_Stock" xml:space="preserve"><value>سایز {0} · {1} جفت موجود</value></data>
+  <data name="Size_Available" xml:space="preserve"><value>{0} سایز موجود</value></data>
+  <data name="Size_Pairs" xml:space="preserve"><value>{0} جفت</value></data>
+  <data name="Checkout_Submit" xml:space="preserve"><value>ثبت سفارش نمایشی</value></data>
+  <data name="Footer_BackToTop" xml:space="preserve"><value>بازگشت به بالا</value></data>
+  <data name="Checkout_Shipping" xml:space="preserve"><value>روش ارسال</value></data>
+  <data name="Checkout_Payment" xml:space="preserve"><value>روش پرداخت</value></data>
+  <data name="Checkout_ExpressPost" xml:space="preserve"><value>پست پیشتاز</value></data>
+  <data name="Checkout_Tipax" xml:space="preserve"><value>تیپاکس</value></data>
+  <data name="Checkout_Manual" xml:space="preserve"><value>کارت به کارت</value></data>
+  <data name="Checkout_OnlineGateway" xml:space="preserve"><value>پرداخت آنلاین</value></data>
+  <data name="Checkout_MethodRequired" xml:space="preserve"><value>روش ارسال و پرداخت را انتخاب کنید.</value></data>
+  <data name="Checkout_ShippingNote" xml:space="preserve"><value>هزینه ارسال در جمع کالاها محاسبه نشده است.</value></data>
 </root>
