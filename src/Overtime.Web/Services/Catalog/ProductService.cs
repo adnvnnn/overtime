@@ -6,6 +6,26 @@ namespace Overtime.Web.Services.Catalog;
 
 public class ProductService(IDbContextFactory<AppDbContext> dbFactory)
 {
+    public sealed record Match(int Id, string Slug, string Name, long Price, string? Image);
+
+    public async Task<int[]> GetAvailableSizesAsync()
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        return await db.ProductSizes.Where(s => s.StockQty > 0)
+            .Select(s => s.Size).Distinct().OrderBy(size => size).ToArrayAsync();
+    }
+
+    public async Task<List<Match>> FindBySizeAsync(int size)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        return await db.Products
+            .Where(p => p.Sizes.Any(s => s.Size == size && s.StockQty > 0))
+            .OrderBy(p => p.Price).ThenBy(p => p.Id)
+            .Select(p => new Match(p.Id, p.Slug, p.Name, p.Price,
+                p.Images.OrderBy(i => i.SortOrder).Select(i => i.Url).FirstOrDefault()))
+            .ToListAsync();
+    }
+
     public async Task<List<Product>> GetCatalogAsync(string categorySlug = "all", string? query = null, string sort = "default",
         long? minPrice = null, long? maxPrice = null, bool inStockOnly = false, string? brandSlug = null, int? usageId = null)
     {
@@ -18,6 +38,9 @@ public class ProductService(IDbContextFactory<AppDbContext> dbFactory)
 
         if (categorySlug != "all")
             q = q.Where(p => p.Categories.Any(c => c.Slug == categorySlug));
+
+        if (usageId.HasValue)
+            q = q.Where(p => p.Usages.Any(u => u.Id == usageId.Value));
 
         if (!string.IsNullOrWhiteSpace(brandSlug))
             q = q.Where(p => p.Brand!.Slug == brandSlug);
@@ -39,9 +62,6 @@ public class ProductService(IDbContextFactory<AppDbContext> dbFactory)
 
         q = sort switch
         {
-        if (usageId.HasValue)
-            q = q.Where(p => p.Usages.Any(u => u.Id == usageId.Value));
-
             "price-asc" => q.OrderBy(p => p.Price),
             "price-desc" => q.OrderByDescending(p => p.Price),
             "name" => q.OrderBy(p => p.Name),

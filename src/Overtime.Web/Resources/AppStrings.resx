@@ -418,5 +418,15 @@
   <data name="Reconnect_ResumeBtn" xml:space="preserve"><value>از سرگیری</value></data>
   <data name="Home_Pause" xml:space="preserve"><value>توقف پخش خودکار</value></data>
   <data name="Home_Play" xml:space="preserve"><value>ادامه پخش خودکار</value></data>
+  <data name="Finder_Label" xml:space="preserve"><value>جست‌وجو در مدل‌های موجود</value></data>
+  <data name="Finder_Title" xml:space="preserve"><value>سایزت چنده؟</value></data>
+  <data name="Finder_Choose" xml:space="preserve"><value>انتخاب سایز</value></data>
+  <data name="Finder_Budget" xml:space="preserve"><value>سقف بودجه</value></data>
+  <data name="Finder_All" xml:space="preserve"><value>بدون محدودیت</value></data>
+  <data name="Finder_Count" xml:space="preserve"><value>{0} مدل موجود در سایز {1}</value></data>
+  <data name="Finder_More" xml:space="preserve"><value>نمایش مدل‌های بیشتر</value></data>
+  <data name="Finder_Add" xml:space="preserve"><value>افزودن سایز {0} به سبد</value></data>
+  <data name="Finder_Empty" xml:space="preserve"><value>این سایز تمام شده. سایز دیگری انتخاب کن.</value></data>
   <data name="Usage_Heading" xml:space="preserve"><value>کتونی‌های {0}</value></data>
+  <data name="Finder_Size" xml:space="preserve"><value>سایز</value></data>
 </root>

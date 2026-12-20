@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" fill="none">
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#fff9eb"/><stop offset=".4" stop-color="#dec2ff"/>
+      <stop offset=".41" stop-color="#bd87ff"/><stop offset="1" stop-color="#7731ee"/>
+    </linearGradient>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#ac69ff"/>
+    </pattern>
+    <!-- Hand-lettered O V E R T I M E -->
+    <g id="letters" fill-rule="evenodd" stroke-linejoin="round">
+      <path d="M0 38 36 3 82 0 98 23 94 108 57 147 10 142-3 118ZM35 48 33 109 44 113 60 95 63 32 52 34Z"/>
+      <path d="M83 9 131-3 138 89 164 5 207-4 150 141 109 153 97 32Z"/>
+      <path id="e" d="M189 10 282-3 259 33 220 40 217 57 263 48 243 80 213 87 211 111 264 97 242 138 168 150 189 35 173 38Z"/>
+      <path d="M269 13 337-3 367 14 352 70 321 84 362 153 316 140 295 96 285 143 247 151 271 38 256 39ZM306 36 300 62 320 54 328 31Z"/>
+      <path d="M359 8 477-5 453 35 421 36 397 144 351 157 383 40 347 47Z"/>
+      <path d="M466 12 535 0 516 30 506 33 485 106 505 104 486 137 418 148 433 114 448 112 470 39 452 42Z"/>
+      <path d="M531 10 570 0 579 61 625 4 661-4 631 141 592 151 609 72 566 117 551 69 533 139 493 150Z"/>
+      <use href="#e" x="457"/>
+    </g>
+  </defs>
+  <path fill="url(#dots)" opacity=".52" d="M0 122 358 42 189 308 0 335ZM400 116 788 13 800 232 502 303Z"/>
+  <path fill="#7734df" d="m12 220 177-142-24 41L404 49l-64 44L705 32l-71 61 164-9-86 125 65 21-435 85 73-40-321 55 98-56L5 293l72-58Z"/>
+  <g transform="translate(77 133) rotate(-6) skewX(-10) scale(.92 1)">
+    <use href="#letters" y="15" stroke="#ff843b" stroke-width="17"/>
+    <use href="#letters" y="14" stroke="#140f22" stroke-width="12" fill="#412079"/>
+    <use href="#letters" stroke="#140f22" stroke-width="11" fill="url(#ink)" paint-order="stroke"/>
+  </g>
+  <g stroke="#ff873e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m90 119-21-41 36 12 6-45 24 36 36-25-14 45Z"/>
+    <path d="M128 315Q294 266 612 250L410 293Q564 267 692 274M238 297v37m13-38v18m394-41v30"/>
+  </g>
+  <path fill="#fff" d="m317 66 5 26 22 5-22 4-5 29-4-29-22-4 22-5ZM700 172l4 22 20 4-20 5-4 24-5-24-21-5 21-4Z"/>
+  <g fill="#ff873e"><circle cx="65" cy="54" r="5"/><circle cx="50" cy="65" r="3"/><circle cx="238" cy="338" r="5"/><circle cx="664" cy="290" r="3"/></g>
+</svg>

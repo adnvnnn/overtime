@@ -1,0 +1,142 @@
+@using Overtime.Web.Services.Catalog
+@using Overtime.Web.Services.Cart
+@inject ProductService Products
+@inject CartService Cart
+@inject ToastService Toast
+@inject IStringLocalizer<AppStrings> Localizer
+
+@if (_sizes.Length > 0)
+{
+    <section class="usage-section" aria-labelledby="usage-title">
+        <div class="wrap">
+            <div class="usage-wall">
+                <div class="usage-copy">
+                    <p><Icon Name="basketball" aria-hidden="true" />@Localizer["Finder_Label"]</p>
+                    <h2 id="usage-title">@Localizer["Finder_Title"]</h2>
+                    <div class="finder-fields">
+                        <label>@Localizer["Finder_Size"]
+                            <select @bind="_size" @bind:after="LoadMatches" @onfocus="RefreshSizes" disabled="@_adding">
+                                <option value="">@Localizer["Finder_Choose"]</option>
+                                @foreach (var size in _sizes)
+                                {
+                                    <option value="@size">@size.ToFa()</option>
+                                }
+                            </select>
+                        </label>
+                        <label>@Localizer["Finder_Budget"]
+                            <select @bind="_budget" @bind:after="ApplyBudget" disabled="@(_prices.Length == 0 || _adding)">
+                                <option value="">@Localizer["Finder_All"]</option>
+                                @foreach (var price in _prices)
+                                {
+                                    <option value="@price">@price.ToFa() @Localizer["Common_Toman"]</option>
+                                }
+                            </select>
+                        </label>
+                    </div>
+                    <div role="status" class="finder-status">
+                        @if (_loading)
+                        {
+                            @Localizer["Common_Loading"]
+                        }
+                        else if (_size.HasValue)
+                        {
+                            @( _matches.Count == 0 ? Localizer["Finder_Empty"] : Localizer["Finder_Count", _matches.Count.ToFa(), _size.Value.ToFa()] )
+                        }
+                    </div>
+                </div>
+            </div>
+            @if (_size is int selected && _matches.Count > 0)
+            {
+                <div class="finder-results">
+                    @foreach (var item in _matches.Take(_limit))
+                    {
+                        <article @key="item.Id">
+                            <a href="@($"/product/{item.Slug}")">
+                                @if (!string.IsNullOrWhiteSpace(item.Image))
+                                {
+                                    <img src="@item.Image" alt="" loading="lazy" />
+                                }
+                                <span><b dir="auto">@item.Name</b>@item.Price.ToFa() @Localizer["Common_Toman"]</span>
+                            </a>
+                            <button class="btn btn-primary btn-sm" disabled="@_adding" @onclick="() => Add(item, selected)">
+                                @Localizer["Finder_Add", selected.ToFa()]
+                            </button>
+                        </article>
+                    }
+                </div>
+                @if (_matches.Count > _limit)
+                {
+                    <button class="btn btn-ghost" @onclick="() => _limit += 6">@Localizer["Finder_More"]</button>
+                }
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private int[] _sizes = [];
+    private long[] _prices = [];
+    private List<ProductService.Match> _stock = [], _matches = [];
+    private int? _size;
+    private long? _budget;
+    private int _request, _limit;
+    private bool _loading, _adding;
+
+    protected override Task OnInitializedAsync() => RefreshSizes();
+
+    private async Task RefreshSizes()
+    {
+        var request = _request;
+        var sizes = await Products.GetAvailableSizesAsync();
+        if (request != _request) return;
+        _sizes = sizes;
+        if (_size is int selected && !sizes.Contains(selected))
+        {
+            _size = null;
+            await LoadMatches();
+            Toast.ShowMessage(Localizer["Finder_Empty"].Value);
+        }
+    }
+
+    private async Task LoadMatches()
+    {
+        var request = ++_request;
+        _budget = null;
+        _prices = [];
+        _stock = [];
+        _matches = [];
+        _loading = _size.HasValue;
+        if (_size is not int size) return;
+        var stock = await Products.FindBySizeAsync(size);
+        if (request != _request) return;
+        _loading = false;
+        if (stock.Count == 0)
+        {
+            await RefreshSizes();
+            return;
+        }
+        _stock = stock;
+        _prices = stock.Select(p => p.Price).Distinct().ToArray();
+        ApplyBudget();
+    }
+
+    private void ApplyBudget()
+    {
+        _limit = 3;
+        _matches = _budget is long cap ? _stock.Where(p => p.Price <= cap).ToList() : _stock;
+    }
+
+    private async Task Add(ProductService.Match item, int size)
+    {
+        if (_adding) return;
+        _adding = true;
+        try
+        {
+            if (await Cart.AddItemAsync(item.Id, size, 1) > 0)
+                Cart.OpenDrawer();
+            else
+                Toast.ShowMessage(Localizer["PDP_InsufficientStock"].Value);
+        }
+        finally { _adding = false; }
+    }
+}
