@@ -1,46 +1,69 @@
 @using Microsoft.Extensions.Options
 @inject IOptions<FooterOptions> FooterOptionsAccessor
+@inject IOptions<StoreInfoOptions> StoreAccessor
+@inject IStringLocalizer<AppStrings> Localizer
+@inject NavigationManager Navigation
 
-<footer>
-    <div class="wrap footer-cols">
-        <div class="footer-brand">
-            <span class="wordmark" style="font-size:20px">OVER<span class="t2">TIME</span></span>
-            <p class="footer-tagline">@_options.Tagline</p>
-            <div class="court-marks" aria-hidden="true">
-                <Icon Name="basketball" />
-                <Icon Name="street-crown" />
-                <Icon Name="hoop" />
-                <Icon Name="spray" />
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-intro">
+            <div class="signature">
+                <a class="wordmark" dir="ltr" href="/" aria-label="Overtime">OVER<span>TIME</span></a>
+                <p>@Options.Tagline</p>
+            </div>
+            <a class="back-top" href="@(Navigation.Uri.Split('#')[0] + "#top")">
+                @Localizer["Footer_BackToTop"] <span aria-hidden="true">↑</span>
+            </a>
+        </div>
+        <div class="footer-grid">
+            <nav aria-label="@Options.QuickLinksTitle">
+                <h2>@Options.QuickLinksTitle</h2>
+                @foreach (var link in Options.QuickLinks)
+                {
+                    <a href="@link.Href" target="@(link.External ? "_blank" : null)" rel="@(link.External ? "noopener" : null)">@link.Label</a>
+                }
+            </nav>
+            <nav aria-label="@Localizer["Common_Account"]">
+                <h2>@Localizer["Common_Account"]</h2>
+                <AuthorizeView>
+                    <NotAuthorized>
+                        <a href="/account/login" data-enhance-nav="false">@Localizer["Common_LoginRegister"]</a>
+                    </NotAuthorized>
+                </AuthorizeView>
+                <a href="/account/orders" data-enhance-nav="false">@Localizer["AccountTabs_MyOrders"]</a>
+                <a href="/account" data-enhance-nav="false">@Localizer["AccountTabs_Addresses"]</a>
+            </nav>
+            <div class="contact">
+                <h2>@Options.ContactTitle</h2>
+                <address>@Store.AddressText</address>
+                @foreach (var link in Options.ContactLinks)
+                {
+                    var instagram = link.Href == Store.InstagramUrl && !string.IsNullOrWhiteSpace(Store.InstagramHandle);
+                    <a href="@link.Href" target="@(link.External ? "_blank" : null)" rel="@(link.External ? "noopener" : null)"
+                       aria-label="@link.Label">
+                        @if (instagram)
+                        {
+                            <bdi dir="ltr">@@@Store.InstagramHandle</bdi>
+                        }
+                        else
+                        {
+                            <span>@link.Label</span>
+                        }
+                        @if (link.External)
+                        {
+                            <span class="outbound" aria-hidden="true">↗</span>
+                        }
+                    </a>
+                }
             </div>
         </div>
-        <div class="col">
-            <b>@_options.QuickLinksTitle</b>
-            @foreach (var link in _options.QuickLinks)
-            {
-                <a href="@link.Href">@link.Label</a>
-            }
-        </div>
-        <div class="col">
-            <b>@_options.ContactTitle</b>
-            @foreach (var link in _options.ContactLinks)
-            {
-                <a href="@link.Href" target="@(link.External ? "_blank" : null)" rel="@(link.External ? "noopener" : null)">
-                    @if (!string.IsNullOrEmpty(link.Icon))
-                    {
-                        <Icon Name="@link.Icon" Class="ic" />
-                    }
-                    @link.Label
-                </a>
-            }
-        </div>
-    </div>
-    <div class="footer-bottom-bar">
-        <div class="wrap">
-            <p class="fine">@_options.FinePrint</p>
+        <div class="footer-end">
+            <p>@Options.FinePrint</p>
         </div>
     </div>
 </footer>
 
 @code {
-    private FooterOptions _options => FooterOptionsAccessor.Value;
+    private FooterOptions Options => FooterOptionsAccessor.Value;
+    private StoreInfoOptions Store => StoreAccessor.Value;
 }
