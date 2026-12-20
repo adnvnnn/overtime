@@ -49,7 +49,7 @@
                             {
                                 <p>@address.Address2</p>
                             }
-                            <p>@address.District، @address.City، @address.Province</p>
+                            <p>@address.Province، @address.City@(string.IsNullOrWhiteSpace(address.District) ? "" : "، " + address.District)</p>
                             <p class="postal">@Localizer["Account_PostalCodeLabel"] @address.PostalCode</p>
                             <p class="phone">@Localizer["Account_PhoneLabel"] @address.PhoneNumber</p>
                         </div>

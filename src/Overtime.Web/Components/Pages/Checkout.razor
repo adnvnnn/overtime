@@ -58,7 +58,7 @@
                                        disabled="@_busy" @onchange="() => _addressId = address.Id" />
                                 <span class="option-content">
                                     <strong>@address.RecipientName</strong>
-                                    <span>@address.Province، @address.City، @address.District، @address.Address1 @address.Address2</span>
+                                    <span>@address.Province، @address.City، @(string.IsNullOrWhiteSpace(address.District) ? "" : address.District + "، ")@address.Address1 @address.Address2</span>
                                 </span>
                                 @if (address.IsDefault)
                                 {

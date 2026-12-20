@@ -30,7 +30,7 @@ public class OrderService(IDbContextFactory<AppDbContext> dbFactory, CartContext
             o.Total,
             o.Status,
             o.Items.Select(i => new OrderLineItem(i.ProductName, i.Size, i.Qty, i.UnitPrice)).ToList(),
-            o.Address is null ? null : $"{o.Address.Province}، {o.Address.City}، {o.Address.District}", o.ShippingMethod, o.PaymentMethod
+            o.Address is null ? null : $"{o.Address.Province}، {o.Address.City}" + (string.IsNullOrWhiteSpace(o.Address.District) ? "" : "، " + o.Address.District), o.ShippingMethod, o.PaymentMethod
         )).ToList();
     }
 

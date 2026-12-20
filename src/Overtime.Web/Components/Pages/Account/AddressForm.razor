@@ -35,9 +35,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="address-PhoneNumber">@Localizer["AddressForm_PhoneLabel"]</label>
-                    <InputText id="address-PhoneNumber" @bind-Value="FormModel.PhoneNumber" type="tel" placeholder="@Localizer["AddressForm_PhonePlaceholder"]" dir="ltr" />
-                    <ValidationMessage For="() => FormModel.PhoneNumber" />
+                    <label for="address-PostalCode">@Localizer["AddressForm_PostalCodeLabel"]</label>
+                    <InputText id="address-PostalCode" @bind-Value="FormModel.PostalCode" placeholder="@Localizer["AddressForm_PostalCodePlaceholder"]" dir="ltr" />
+                    <ValidationMessage For="() => FormModel.PostalCode" />
                 </div>
 
                 <div class="form-group">
@@ -78,17 +78,7 @@
                     <ValidationMessage For="() => FormModel.City" />
                 </div>
 
-                <div class="form-group">
-                    <label for="address-District">@Localizer["AddressForm_DistrictLabel"]</label>
-                    <InputText id="address-District" @bind-Value="FormModel.District" placeholder="@Localizer["AddressForm_DistrictPlaceholder"]" />
-                    <ValidationMessage For="() => FormModel.District" />
-                </div>
 
-                <div class="form-group">
-                    <label for="address-PostalCode">@Localizer["AddressForm_PostalCodeLabel"]</label>
-                    <InputText id="address-PostalCode" @bind-Value="FormModel.PostalCode" placeholder="@Localizer["AddressForm_PostalCodePlaceholder"]" dir="ltr" />
-                    <ValidationMessage For="() => FormModel.PostalCode" />
-                </div>
 
                 <div class="form-group full-address">
                     <label for="address-Address1">@Localizer["AddressForm_Address1Label"]</label>

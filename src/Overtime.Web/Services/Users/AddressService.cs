@@ -32,8 +32,8 @@ public class AddressService(IDbContextFactory<AppDbContext> dbFactory)
             .FirstOrDefaultAsync();
     }
 
-    public async Task<int> AddAddressAsync(int userId, string recipientName, string phoneNumber, string province,
-        string city, string district, string address1, string? address2, string postalCode, bool isDefault = false)
+    public async Task<int> AddAddressAsync(int userId, string recipientName, string province,
+        string city, string address1, string? address2, string postalCode, bool isDefault = false)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
 
@@ -48,10 +48,10 @@ public class AddressService(IDbContextFactory<AppDbContext> dbFactory)
         {
             UserId = userId,
             RecipientName = recipientName,
-            PhoneNumber = phoneNumber,
+            PhoneNumber = await db.Users.Where(u => u.Id == userId).Select(u => u.PhoneNumber).SingleAsync(),
             Province = province,
             City = city,
-            District = district,
+            District = string.Empty,
             Address1 = address1,
             Address2 = address2,
             PostalCode = postalCode,
@@ -64,8 +64,8 @@ public class AddressService(IDbContextFactory<AppDbContext> dbFactory)
         return address.Id;
     }
 
-    public async Task UpdateAddressAsync(int addressId, int userId, string recipientName, string phoneNumber,
-        string province, string city, string district, string address1, string? address2, string postalCode, bool isDefault = false)
+    public async Task UpdateAddressAsync(int addressId, int userId, string recipientName,
+        string province, string city, string address1, string? address2, string postalCode, bool isDefault = false)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
         var address = await db.Addresses.FirstOrDefaultAsync(a => a.Id == addressId && a.UserId == userId);
@@ -79,10 +79,11 @@ public class AddressService(IDbContextFactory<AppDbContext> dbFactory)
         }
 
         address.RecipientName = recipientName;
-        address.PhoneNumber = phoneNumber;
+        address.PhoneNumber = await db.Users.Where(u => u.Id == userId).Select(u => u.PhoneNumber).SingleAsync();
+        if (address.Province != province || address.City != city)
+            address.District = string.Empty;
         address.Province = province;
         address.City = city;
-        address.District = district;
         address.Address1 = address1;
         address.Address2 = address2;
         address.PostalCode = postalCode;

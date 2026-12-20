@@ -31,9 +31,7 @@ public partial class AddressForm
         var userIdClaim = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (!int.TryParse(userIdClaim, out _userId))
             NavigationManager.NavigateTo("/account/login", forceLoad: true);
-        else if (IsNew)
-            FormModel.PhoneNumber = user.FindFirst(ClaimTypes.MobilePhone)?.Value ?? "";
-        else
+        else if (!IsNew)
             await LoadAddress();
     }
 
@@ -43,10 +41,8 @@ public partial class AddressForm
         if (address is not null)
         {
             FormModel.RecipientName = address.RecipientName;
-            FormModel.PhoneNumber = address.PhoneNumber;
             FormModel.Province = FormModel.OriginalProvince = address.Province;
             FormModel.City = FormModel.OriginalCity = address.City;
-            FormModel.District = address.District;
             FormModel.Address1 = address.Address1;
             FormModel.Address2 = address.Address2;
             FormModel.PostalCode = address.PostalCode;
@@ -60,14 +56,14 @@ public partial class AddressForm
     {
         if (IsNew)
         {
-            await AddressService.AddAddressAsync(_userId, FormModel.RecipientName, FormModel.PhoneNumber,
-                FormModel.Province, FormModel.City, FormModel.District, FormModel.Address1,
+            await AddressService.AddAddressAsync(_userId, FormModel.RecipientName,
+                FormModel.Province, FormModel.City, FormModel.Address1,
                 FormModel.Address2, FormModel.PostalCode, FormModel.IsDefault);
         }
         else
         {
             await AddressService.UpdateAddressAsync(AddressId!.Value, _userId, FormModel.RecipientName,
-                FormModel.PhoneNumber, FormModel.Province, FormModel.City, FormModel.District,
+                FormModel.Province, FormModel.City,
                 FormModel.Address1, FormModel.Address2, FormModel.PostalCode, FormModel.IsDefault);
         }
 
@@ -98,17 +94,11 @@ public partial class AddressForm
         [Required(ErrorMessageResourceType = typeof(AppStrings), ErrorMessageResourceName = nameof(AppStrings.Validation_RecipientNameRequired))]
         public string RecipientName { get; set; } = "";
 
-        [Required(ErrorMessageResourceType = typeof(AppStrings), ErrorMessageResourceName = nameof(AppStrings.Validation_PhoneRequired))]
-        public string PhoneNumber { get; set; } = "";
-
         [Required(ErrorMessageResourceType = typeof(AppStrings), ErrorMessageResourceName = nameof(AppStrings.Validation_ProvinceRequired))]
         public string Province { get; set; } = "";
 
         [Required(ErrorMessageResourceType = typeof(AppStrings), ErrorMessageResourceName = nameof(AppStrings.Validation_CityRequired))]
         public string City { get; set; } = "";
-
-        [Required(ErrorMessageResourceType = typeof(AppStrings), ErrorMessageResourceName = nameof(AppStrings.Validation_DistrictRequired))]
-        public string District { get; set; } = "";
 
         [Required(ErrorMessageResourceType = typeof(AppStrings), ErrorMessageResourceName = nameof(AppStrings.Validation_Address1Required))]
         public string Address1 { get; set; } = "";
