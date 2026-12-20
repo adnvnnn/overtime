@@ -10,11 +10,7 @@ namespace Overtime.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<int>(
-                name: "PaymentMethod",
-                table: "Orders",
-                type: "int",
-                nullable: true);
+            // AddPayments already created Orders.PaymentMethod with a default of Manual.
 
             migrationBuilder.AddColumn<int>(
                 name: "ShippingMethod",
@@ -26,10 +22,6 @@ namespace Overtime.Data.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "PaymentMethod",
-                table: "Orders");
-
             migrationBuilder.DropColumn(
                 name: "ShippingMethod",
                 table: "Orders");
