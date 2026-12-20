@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" stroke="#945aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(10 10) rotate(-12 150 150)">
+    <!-- Padded collar, tongue and heel loop -->
+    <path d="M37 172Q43 150 43 113L41 83Q40 75 50 78L92 91Q106 95 116 80L132 54Q135 49 142 53L154 60L149 92L195 135Q207 145 242 148Q266 150 269 172"/>
+    <path d="M43 98Q82 118 108 113L131 78L149 92M41 91Q24 71 38 65L50 78"/>
+    <!-- Upper panels and lacing -->
+    <path d="M43 128Q78 128 96 174M74 145L114 126L153 148L123 175M110 111L136 94L180 137L195 135M213 143Q191 154 188 178"/>
+    <path d="M158 93L142 102M169 104L153 113M180 115L164 124M191 126L175 135"/>
+    <circle cx="71" cy="115" r="6"/>
+    <path stroke-dasharray="2 6" d="M211 161Q229 156 253 164M53 146Q67 154 72 166"/>
+    <!-- Sole profile and heel cushioning -->
+    <path d="M35 171Q70 165 130 175Q213 187 269 170Q278 182 263 194Q227 211 146 201L112 196L95 202H42Q29 201 35 171Z"/>
+    <rect x="47" y="180" width="43" height="11" rx="5.5"/>
+    <path d="M162 189L158 202M185 191L182 204M208 190L206 203M231 187L232 201"/>
+    <!-- Heel-to-toe measurement -->
+    <path d="M34 218V252M271 211V252M34 238H271M45 229L34 238L45 247M260 229L271 238L260 247"/>
+  </g>
+</svg>
