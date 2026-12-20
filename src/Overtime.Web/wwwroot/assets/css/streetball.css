@@ -43,6 +43,30 @@ main[data-page="account/login"], .login-shell:has(.login-brand), .admin-content[
 .admin-content[data-page="brands"] { --page-art:url("../images/motifs/seal.svg"); }
 .admin-content[data-page="banners"] { --page-art:url("../images/motifs/gallery.svg"); }
 
+/* Right-hand graffiti sits behind the content, opposite the page illustration. */
+main:is([data-page="products"],[data-page^="product/"],[data-page^="products/"],[data-page="brands"]) {
+  --page-tag:url("../images/motifs/tag-wings.svg");
+}
+main:is([data-page="about"],[data-page^="account/address/"],[data-page$="orders"],[data-page="customers"]) {
+  --page-tag:url("../images/motifs/tag-route.svg");
+}
+main::after, .login-shell::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  right:0;
+  width:min(44%,420px);
+  aspect-ratio:1;
+  pointer-events:none;
+  background:var(--page-tag,url("../images/motifs/tag-ot.svg")) center / contain no-repeat;
+  opacity:.23;
+  mask-image:linear-gradient(to left,#000 12%,#0008 75%,transparent);
+}
+@media (max-width:640px) {
+  main::after, .login-shell::after { width:46%; opacity:.17; }
+}
+
 /* The same two painted strokes mark page titles and drawer headings. */
 :is(.account-header,.address-form-container,.state-page-inner,.pdp-info,.auth-card,.login-card) h1::before,
 .topbar-title::before,.cart-head h3::before,.drawer-brand::before {
