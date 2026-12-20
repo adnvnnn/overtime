@@ -23,9 +23,25 @@ main::before,
   inset:0;
   z-index:-1;
   pointer-events:none;
+  background:var(--page-art, url("../images/motifs/compass.svg")) no-repeat left -38px top -30px / clamp(260px,32vw,460px) auto;
+  opacity:.16;
+}
+main:has(> .hero)::before {
   background:var(--ot-court) no-repeat left -110px top -92px / clamp(340px,42vw,640px) auto;
+  opacity:1;
   mask-image:linear-gradient(120deg,#000 0%,transparent 65%);
 }
+.admin-content[data-page="products"] { --page-art:url("../images/motifs/tags.svg"); }
+.admin-content[data-page^="products/"] { --page-art:url("../images/motifs/shoe.svg"); }
+main:not(.admin-content)[data-page="products"] { --page-art:url("../images/motifs/shoebox.svg"); }
+main[data-page^="product/"] { --page-art:url("../images/motifs/tread.svg"); }
+main[data-page="about"], main[data-page^="account/address/"] { --page-art:url("../images/motifs/map.svg"); }
+main[data-page="account"], .admin-content[data-page="customers"] { --page-art:url("../images/motifs/profile.svg"); }
+main[data-page="account/orders"], .admin-content[data-page^="orders"] { --page-art:url("../images/motifs/parcel.svg"); }
+main[data-page="account/login"], .login-shell:has(.login-brand), .admin-content[data-page="admins"] { --page-art:url("../images/motifs/lock.svg"); }
+.admin-content[data-page=""] { --page-art:url("../images/motifs/stats.svg"); }
+.admin-content[data-page="brands"] { --page-art:url("../images/motifs/seal.svg"); }
+.admin-content[data-page="banners"] { --page-art:url("../images/motifs/gallery.svg"); }
 
 /* The same two painted strokes mark page titles and drawer headings. */
 :is(.account-header,.address-form-container,.state-page-inner,.pdp-info,.auth-card,.login-card) h1::before,

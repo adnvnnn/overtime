@@ -76,7 +76,7 @@
             </AuthorizeView>
         </header>
 
-        <main class="admin-content">
+        <main class="admin-content" data-page="@_pagePath">
             @Body
         </main>
     </div>
@@ -91,6 +91,7 @@
 @code {
     private bool _navOpen;
     private string _pageTitle = "";
+    private string _pagePath = "";
 
     protected override void OnInitialized()
     {
@@ -106,7 +107,8 @@
 
     private void UpdateTitle()
     {
-        var path = new Uri(NavigationManager.Uri).AbsolutePath.Trim('/');
+        var path = NavigationManager.ToBaseRelativePath(NavigationManager.Uri).Split('?', '#')[0].Trim('/').ToLowerInvariant();
+        _pagePath = path;
         _pageTitle = path switch
         {
             "" => "داشبورد",

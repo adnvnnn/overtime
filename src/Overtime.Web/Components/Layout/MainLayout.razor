@@ -5,7 +5,7 @@
 
 <NavBar />
 
-<main aria-busy="@(_isNavigating ? "true" : "false")">
+<main data-page="@PagePath" aria-busy="@(_isNavigating ? "true" : "false")">
     @Body
     @if (_isNavigating)
     {
@@ -19,6 +19,8 @@
 <Toast />
 
 @code {
+    private string PagePath => Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Trim('/').ToLowerInvariant();
+
     // RegisterLocationChangingHandler (not the Router's <Navigating> fragment)
     // is what actually fires uniformly here — this app's page-to-page links
     // go through Blazor's enhanced navigation (a fetch-based full-document

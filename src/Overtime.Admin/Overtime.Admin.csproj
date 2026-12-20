@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Overtime.Data\Overtime.Data.csproj" />
     <Content Include="../Overtime.Web/wwwroot/assets/css/streetball.css" Link="wwwroot/assets/css/streetball.css" />
+    <Content Include="../Overtime.Web/wwwroot/assets/images/motifs/*.svg" Link="wwwroot/assets/images/motifs/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <PropertyGroup>
