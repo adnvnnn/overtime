@@ -10,3 +10,11 @@ obj/
 .env
 .env.*
 !.env.example
+
+# Local copies of .NET user secrets and deployment configuration
+secrets.json
+UserSecrets/
+.usersecrets/
+appsettings.Secrets.json
+appsettings.Production*.json
+!appsettings.Production.example.json
