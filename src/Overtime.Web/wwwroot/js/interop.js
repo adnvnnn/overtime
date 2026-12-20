@@ -1,11 +1,3 @@
-// Locks background scroll while the mobile off-canvas nav drawer is open, so the
-// page behind the fixed-position drawer/backdrop can't be dragged underneath it.
-window.overtimeNav = {
-  setBodyScrollLock: function (locked) {
-    document.body.classList.toggle("nav-locked", !!locked);
-  }
-};
-
 // Swipe/drag support for the hero slider and the product-detail image
 // gallery. Ported from the original assets/js/product.js drag-threshold
 // logic; reports a direction (-1/+1) back to the Blazor component instead
@@ -199,6 +191,7 @@ window.overtimeCarousel = {
     var DRAG_THRESHOLD = 0.18; // fraction of one card's width that counts as "committed to moving"
 
     function onPointerDown(e) {
+      if (e.target.closest("button, dialog")) return;
       activePointerId = e.pointerId;
       dragged = false;
       startX = e.clientX;
@@ -275,6 +268,7 @@ window.overtimeCarousel = {
     // than the actual card that was under the cursor. This just mops up
     // that retargeted click after a real drag so it can't do anything else.
     function onClickCapture(e) {
+      if (e.target.closest("button, dialog")) return;
       if (dragged) {
         e.preventDefault();
         e.stopPropagation();
@@ -334,3 +328,69 @@ window.overtimeCarousel = {
 };
 
 window.overtimeReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+window.overtimeSizeDialog = {
+  open(dialog) { dialog.showModal(); },
+  close(dialog) { dialog.close(); }
+};
+
+// Delegate so navigation also works on static pages and after Blazor replaces the header.
+;(() => {
+    const mobile = matchMedia('(max-width: 900px)');
+    const find = selector => document.querySelector('.store-header ' + selector);
+    function products(open) {
+        find('.nav-item')?.classList.toggle('expanded', open);
+        find('.nav-item-toggle')?.setAttribute('aria-expanded', String(open));
+        find('.mega-menu')?.toggleAttribute('inert', !open);
+    }
+    function drawer(open) {
+        products(false);
+        find('.links')?.classList.toggle('open', open);
+        find('.nav-backdrop')?.classList.toggle('show', open);
+        find('.menu-btn')?.setAttribute('aria-expanded', String(open));
+        if (open) find('.drawer-close')?.focus();
+    }
+    document.addEventListener('click', e => {
+        const target = e.target;
+        if (target.closest('.store-header .menu-btn')) drawer(!find('.links.open'));
+        else if (target.closest('.store-header .nav-item-toggle')) products(!find('.nav-item.expanded'));
+        else if (find('.links.open') && !target.closest('.links') ||
+                 target.closest('.store-header .drawer-close')) {
+            drawer(false);
+            find('.menu-btn')?.focus();
+        } else if (target.closest('.store-header a')) drawer(false);
+        else if (!target.closest('.store-header .nav-item')) products(false);
+    });
+    for (const type of ['pointerover', 'pointerout']) {
+        document.addEventListener(type, e => {
+            if (mobile.matches || e.pointerType !== 'mouse') return;
+            const item = e.target.closest('.store-header .nav-item');
+            if (!item || item.contains(e.relatedTarget)) return;
+            if (type === 'pointerover') products(true);
+            else if (!find('.mega-menu')?.contains(document.activeElement)) products(false);
+        });
+    }
+    document.addEventListener('focusin', e => {
+        if (find('.links.open') && !find('.links').contains(e.target)) find('.drawer-close').focus();
+        else if (!mobile.matches && !e.target.closest('.store-header .nav-item')) products(false);
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            if (find('.nav-item.expanded')) {
+                products(false);
+                find('.nav-item-toggle').focus();
+            } else if (find('.links.open')) {
+                drawer(false);
+                find('.menu-btn').focus();
+            }
+        }
+        if (e.key !== 'Tab' || !find('.links.open')) return;
+        const first = find('.drawer-close');
+        const last = find('.nav-mobile-actions a:last-child');
+        if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
+            e.preventDefault();
+            (e.shiftKey ? last : first)?.focus();
+        }
+    });
+    mobile.addEventListener('change', () => drawer(false));
+})();

@@ -5,12 +5,11 @@
 @using Overtime.Web.Services.Catalog
 @inject CartService CartService
 @inject BrandService BrandService
-@inject IJSRuntime JS
 @inject CategoryService CategoryService
 @inject IOptions<StoreInfoOptions> StoreInfoAccessor
 @inject IStringLocalizer<AppStrings> Localizer
 
-<header>
+<header class="store-header">
     <div class="nav">
         <a class="brand" href="/">
             <span class="ot-emblem" aria-hidden="true"></span>
@@ -19,19 +18,19 @@
                 <span class="fa">@Localizer["Nav_Tagline"]</span>
             </span>
         </a>
-        <div class="nav-backdrop @(_menuOpen ? "show" : "")" @onclick="CloseMenu"></div>
-        <nav class="links @(_menuOpen ? "open" : "")" id="navLinks">
+        <div class="nav-backdrop"></div>
+        <nav class="links" id="navLinks">
             <div class="drawer-head">
                 <span class="drawer-brand en wordmark">OVER<span class="t2">TIME</span></span>
-                <button type="button" class="drawer-close" aria-label="@Localizer["Common_CloseMenu"]" @onclick="CloseMenu">
+                <button type="button" class="drawer-close" aria-label="@Localizer["Common_CloseMenu"]">
                     <Icon Name="x" Class="ic" />
                 </button>
             </div>
-            <a href="/" @onclick="CloseMenu">@Localizer["Common_Home"]</a>
-            <div class="nav-item @(_productsExpanded ? "expanded" : "")">
+            <NavLink href="/" Match="NavLinkMatch.All">@Localizer["Common_Home"]</NavLink>
+            <div class="nav-item">
                 <div class="nav-item-row">
-                    <a href="/products" @onclick="CloseMenu">@Localizer["Common_Products"]</a>
-                    <button type="button" class="nav-item-toggle" aria-expanded="@(_productsExpanded ? "true" : "false")" aria-controls="navProductsPanel" aria-label="@Localizer["Nav_ShowProductsSubmenu"]" @onclick="ToggleProducts"></button>
+                    <NavLink href="/products">@Localizer["Common_Products"]</NavLink>
+                    <button type="button" class="nav-item-toggle" aria-expanded="false" aria-controls="navProductsPanel" aria-label="@Localizer["Nav_ShowProductsSubmenu"]"></button>
                 </div>
                 <div class="mega-menu" id="navProductsPanel">
                     <div class="mega-menu-inner">
@@ -39,9 +38,9 @@
                             <p class="mega-heading">@Localizer["Common_Categories"]</p>
                             @foreach (var category in _categories)
                             {
-                                <a href="@($"/products?cat={category.Slug}")" @onclick="CloseMenu">@category.Name</a>
+                                <a href="@($"/products?cat={category.Slug}")">@category.Name</a>
                             }
-                            <a class="mega-view-all" href="/products" @onclick="CloseMenu">
+                            <a class="mega-view-all" href="/products">
                                 @Localizer["Nav_ViewAllProducts"]
                                 <Icon Name="chevron-left" Class="ic" />
                             </a>
@@ -51,15 +50,15 @@
                             <div class="mega-brand-grid">
                                 @foreach (var brand in _brands)
                                 {
-                                    <a class="mega-brand" href="@($"/products?brand={brand.Slug}")" @onclick="CloseMenu">
+                                    <a class="mega-brand" aria-label="@brand.Name" href="@($"/products?brand={brand.Slug}")">
                                         <span class="mega-brand-logo">
                                             @if (!string.IsNullOrEmpty(brand.LogoUrl))
                                             {
-                                                <img src="@brand.LogoUrl" alt="@brand.Name" loading="lazy" />
+                                                <img src="@brand.LogoUrl" alt="" loading="lazy" />
                                             }
                                             else
                                             {
-                                                <span class="mega-brand-monogram">OT</span>
+                                                <span class="mega-brand-monogram">@brand.Name.Substring(0, Math.Min(2, brand.Name.Length))</span>
                                             }
                                         </span>
                                         <span>@brand.Name</span>
@@ -67,7 +66,7 @@
                                 }
                             </div>
                         </div>
-                        <a class="mega-promo" href="/products?cat=limited-edition" @onclick="CloseMenu">
+                        <a class="mega-promo" href="/products?cat=limited-edition">
                             <img src="assets/images/products/product-6.jpg" alt="@Localizer["Nav_LimitedCollectionAlt"]" loading="lazy" />
                             <span class="mega-promo-overlay">
                                 <span class="mega-promo-tag">@Localizer["Common_CategoryLimited"]</span>
@@ -80,13 +79,14 @@
                     </div>
                 </div>
             </div>
-            <a href="/about" @onclick="CloseMenu">@Localizer["Common_About"]</a>
+            <NavLink href="/about">@Localizer["Common_About"]</NavLink>
             <div class="nav-mobile-actions">
-                <a class="btn btn-primary btn-sm" href="/products" @onclick="CloseMenu">@Localizer["Nav_ViewProducts"]</a>
+                <a href="/account/orders" data-enhance-nav="false">@Localizer["AccountTabs_MyOrders"]</a>
+                <a class="btn btn-primary btn-sm" href="@_store.InstagramUrl" target="_blank" rel="noopener">@Localizer["Common_Instagram"]</a>
             </div>
         </nav>
         <div class="nav-cta">
-            <button class="menu-btn" type="button" aria-expanded="@(_menuOpen ? "true" : "false")" aria-controls="navLinks" aria-label="@Localizer["Common_OpenMenu"]" @onclick="ToggleMenu">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="@Localizer["Common_OpenMenu"]">
                 <Icon Name="menu" Class="ic ic-menu" />
                 <Icon Name="x" Class="ic ic-close" />
             </button>
@@ -126,8 +126,6 @@
 
 @code {
     private StoreInfoOptions _store => StoreInfoAccessor.Value;
-    private bool _menuOpen;
-    private bool _productsExpanded;
     private int _count;
     private List<Brand> _brands = [];
     private List<Category> _categories = [];
@@ -146,18 +144,7 @@
         StateHasChanged();
     });
 
-    private Task ToggleMenu() => SetMenuOpen(!_menuOpen);
-    private Task CloseMenu() => SetMenuOpen(false);
     private void ToggleCart() => CartService.ToggleDrawer();
-    private void ToggleProducts() => _productsExpanded = !_productsExpanded;
-
-    private async Task SetMenuOpen(bool open)
-    {
-        if (_menuOpen == open) return;
-        _menuOpen = open;
-        if (!open) _productsExpanded = false;
-        await JS.InvokeVoidAsync("overtimeNav.setBodyScrollLock", open);
-    }
 
     public void Dispose() => CartService.Changed -= OnCartChanged;
 }
