@@ -94,7 +94,7 @@
                 <Icon Name="instagram" Class="ic" />
                 @Localizer["Common_Instagram"]
             </a>
-            <button class="cart-btn theme-btn" type="button" data-current="@_theme" aria-label="@Localizer["Nav_ToggleTheme"]" @onclick="ToggleTheme">
+            <button class="cart-btn theme-btn" type="button" data-theme-toggle aria-label="@Localizer["Nav_ToggleTheme"]">
                 <Icon Name="sun" Class="ic ic-sun" />
                 <Icon Name="moon" Class="ic ic-moon" />
             </button>
@@ -129,7 +129,6 @@
     private bool _menuOpen;
     private bool _productsExpanded;
     private int _count;
-    private string _theme = "light";
     private List<Brand> _brands = [];
     private List<Category> _categories = [];
 
@@ -139,15 +138,6 @@
         _count = await CartService.GetCountAsync();
         _brands = await BrandService.GetAllAsync();
         _categories = await CategoryService.GetAllAsync();
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            _theme = await JS.InvokeAsync<string>("overtimeTheme.current");
-            StateHasChanged();
-        }
     }
 
     private void OnCartChanged() => InvokeAsync(async () =>
@@ -168,8 +158,6 @@
         if (!open) _productsExpanded = false;
         await JS.InvokeVoidAsync("overtimeNav.setBodyScrollLock", open);
     }
-
-    private async Task ToggleTheme() => _theme = await JS.InvokeAsync<string>("overtimeTheme.toggle");
 
     public void Dispose() => CartService.Changed -= OnCartChanged;
 }

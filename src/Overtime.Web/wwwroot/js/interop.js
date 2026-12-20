@@ -1,15 +1,3 @@
-window.overtimeTheme = {
-  current: function () {
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  },
-  toggle: function () {
-    var next = this.current() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("overtime_theme", next); } catch (e) {}
-    return next;
-  }
-};
-
 // Locks background scroll while the mobile off-canvas nav drawer is open, so the
 // page behind the fixed-position drawer/backdrop can't be dragged underneath it.
 window.overtimeNav = {

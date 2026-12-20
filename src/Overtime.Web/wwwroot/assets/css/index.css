@@ -29,23 +29,6 @@
     --brand-chip-bg-hover: #29253a;
     color-scheme: light;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg: #0b0b10;
-      --surface: #17151f;
-      --surface-2: #201d2b;
-      --ink: #f6f4fb;
-      --ink-soft: #cfc8de;
-      --muted: #8d8699;
-      --line: #2f2a3c;
-      --accent: #8355f2;
-      --accent-ink: #ffffff;
-      --accent-2: #b48cff;
-      --accent-2-ink: #1a1030;
-      --shadow: 0 14px 34px -14px rgba(0,0,0,0.65);
-      color-scheme: dark;
-    }
-  }
   :root[data-theme="dark"]{
     --bg: #0b0b10;
     --surface: #17151f;
@@ -61,22 +44,6 @@
     --shadow: 0 14px 34px -14px rgba(0,0,0,0.65);
     color-scheme: dark;
   }
-  :root[data-theme="light"]{
-    --bg: #f5f2fa;
-    --surface: #ffffff;
-    --surface-2: #eae3f5;
-    --ink: #17141d;
-    --ink-soft: #453f52;
-    --muted: #837c92;
-    --line: #ddd5ec;
-    --accent: #6c2fd6;
-    --accent-ink: #ffffff;
-    --accent-2: #4a1fae;
-    --accent-2-ink: #ffffff;
-    --shadow: 0 10px 30px -12px rgba(23,20,29,0.22);
-    color-scheme: light;
-  }
-
   *{ box-sizing: border-box; }
   html{ background: var(--bg); direction: rtl; overflow-x: hidden; }
   body{
@@ -261,8 +228,8 @@
 
   .theme-btn .ic-sun{ display:none; }
   .theme-btn .ic-moon{ display:block; }
-  .theme-btn[data-current="dark"] .ic-sun{ display:block; }
-  .theme-btn[data-current="dark"] .ic-moon{ display:none; }
+  :root[data-theme="dark"] .theme-btn .ic-sun{ display:block; }
+  :root[data-theme="dark"] .theme-btn .ic-moon{ display:none; }
 
   .btn{
     display:inline-flex; align-items:center; gap:8px;
@@ -499,7 +466,6 @@
     font-size: 11px; font-weight:700; padding: 5px 10px; border-radius: 999px;
   }
   :root[data-theme="dark"] .card .tag{ background: var(--accent); color: var(--accent-ink); }
-  @media (prefers-color-scheme: dark){ .card .tag{ background: var(--accent); color: var(--accent-ink); } }
   .card .body{ padding: 18px 20px 22px; border-top: 1px solid var(--line); display:flex; flex-direction:column; gap:10px; flex:1; }
   .card .cat-line{ font-size: 12px; color: var(--muted); }
   .card h3{ font-size: 17px; font-weight:700; }
