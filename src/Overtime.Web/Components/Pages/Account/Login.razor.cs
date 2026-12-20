@@ -27,13 +27,13 @@ public partial class Login
     public string? Dev { get; set; }
 
     [SupplyParameterFromForm(FormName = "request-otp")]
-    public PhoneInputModel PhoneModel { get; set; } = new();
+    public PhoneInputModel PhoneModel { get; set; } = null!;
 
     [SupplyParameterFromForm(FormName = "verify-otp")]
-    public OtpInputModel OtpModel { get; set; } = new();
+    public OtpInputModel OtpModel { get; set; } = null!;
 
     [SupplyParameterFromForm(FormName = "resend-otp")]
-    public ResendInputModel ResendModel { get; set; } = new();
+    public ResendInputModel ResendModel { get; set; } = null!;
 
     private string? _error;
 
@@ -41,6 +41,9 @@ public partial class Login
 
     protected override void OnInitialized()
     {
+        PhoneModel ??= new();
+        OtpModel ??= new();
+        ResendModel ??= new();
         if (HttpContext.User.Identity?.IsAuthenticated == true)
             NavigationManager.NavigateTo(SafeReturnUrl(), replace: true);
     }
@@ -97,7 +100,10 @@ public partial class Login
             new(ClaimTypes.MobilePhone, user.PhoneNumber),
         };
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(identity),
+            new AuthenticationProperties { IsPersistent = true });
 
         NavigationManager.NavigateTo(SafeReturnUrl(), replace: true);
     }

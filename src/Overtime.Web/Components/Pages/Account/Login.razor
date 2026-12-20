@@ -19,7 +19,7 @@
 <section class="auth-section">
     <div class="wrap">
         <div class="auth-card">
-            <p class="eyebrow street-label"><Icon Name="street-crown" aria-hidden="true" />@Localizer["Common_Account"]</p>
+            <p class="eyebrow">@Localizer["Common_Account"]</p>
             <h1>@(IsVerifyStep ? Localizer["Login_VerifyHeading"] : Localizer["Login_LoginHeading"])</h1>
             <p class="lede auth-lede">
                 @if (IsVerifyStep)
@@ -70,7 +70,7 @@
                 <EditForm Model="ResendModel" FormName="resend-otp" OnValidSubmit="ResendCode" class="auth-resend-form">
                     <button type="submit" class="btn btn-ghost btn-sm">@Localizer["Login_ResendBtn"]</button>
                 </EditForm>
-                <a class="auth-change-phone" href="/account/login">@Localizer["Login_ChangePhoneLink"]</a>
+                <a class="auth-change-phone" href="@($"/account/login?returnUrl={Uri.EscapeDataString(SafeReturnUrl())}")">@Localizer["Login_ChangePhoneLink"]</a>
             }
         </div>
     </div>
