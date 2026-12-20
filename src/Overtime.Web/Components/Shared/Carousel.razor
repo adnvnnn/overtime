@@ -15,6 +15,13 @@
             <p class="lede">@Localizer["Carousel_Lede"]</p>
         </div>
         <div class="carousel-container">
+            <div class="shot-trail" aria-hidden="true">
+                <CourtArt Design="ball" />
+                <svg viewBox="0 0 300 62" preserveAspectRatio="none" fill="none">
+                    <path d="M2 45Q65 -28 131 49Q170 4 209 49Q236 24 260 49L297 49"
+                          stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+                </svg>
+            </div>
             <div class="carousel-viewport">
                 <div class="carousel-track" @ref="_trackRef">
                     @foreach (var product in _products)

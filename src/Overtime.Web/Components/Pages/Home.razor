@@ -85,25 +85,29 @@
     <div class="wrap">
         <div class="sec-head">
             <div>
-                <p class="eyebrow">@Localizer["Common_Categories"]</p>
+                <p class="eyebrow street-label"><Icon Name="basketball" aria-hidden="true" />@Localizer["Common_Categories"]</p>
                 <h2>@Localizer["Home_CategoriesHeading"]</h2>
             </div>
             <p class="lede">@Localizer["Home_CategoriesLede"]</p>
         </div>
         <div class="cats">
             <a class="cat" href="/products?cat=men">
+                <CourtArt Design="bucket" />
                 <Icon Name="mars" Class="ic" />
                 <b>@Localizer["Common_CategoryMen"]</b><span>Men</span>
             </a>
             <a class="cat" href="/products?cat=women">
+                <CourtArt Design="kicks" />
                 <Icon Name="venus" Class="ic" />
                 <b>@Localizer["Common_CategoryWomen"]</b><span>Women</span>
             </a>
             <a class="cat" href="/products?cat=kids">
+                <CourtArt Design="bolt" />
                 <Icon Name="baby" Class="ic" />
                 <b>@Localizer["Common_CategoryKids"]</b><span>Kids</span>
             </a>
             <a class="cat" href="/products?cat=limited-edition">
+                <CourtArt Design="crown" />
                 <Icon Name="gem" Class="ic" />
                 <b>@Localizer["Common_CategoryLimited"]</b><span>Limited</span>
             </a>
@@ -115,7 +119,7 @@
     <div class="wrap">
         <div class="sec-head">
             <div>
-                <p class="eyebrow">@Localizer["Home_BannersEyebrow"]</p>
+                <p class="eyebrow street-label"><Icon Name="street-crown" aria-hidden="true" />@Localizer["Home_BannersEyebrow"]</p>
                 <h2>@Localizer["Home_BannersHeading"]</h2>
             </div>
         </div>
@@ -124,6 +128,7 @@
             {
                 <a class="promo-banner" href="@banner.LinkUrl">
                     <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy">
+                    <CourtArt Design="@((banner.DisplayOrder % 3) switch { 0 => "ball", 1 => "bolt", _ => "crown" })" />
                     @if (!string.IsNullOrEmpty(banner.Badge))
                     {
                         <span class="promo-banner-badge">@banner.Badge</span>
@@ -145,8 +150,11 @@
 <section id="instagram">
     <div class="wrap">
         <div class="insta">
+            <div class="insta-mural" aria-hidden="true">
+                <CourtArt Design="bucket" />
+            </div>
             <div>
-                <p class="eyebrow">@Localizer["Home_SocialEyebrow"]</p>
+                <p class="eyebrow street-label"><Icon Name="spray" aria-hidden="true" />@Localizer["Home_SocialEyebrow"]</p>
                 <h2 class="insta-heading">@Localizer["Home_InstaHeading"]</h2>
                 <a class="insta-handle" href="@Store.InstagramUrl" target="_blank" rel="noopener">
                     <Icon Name="instagram" Class="ic" />
@@ -154,6 +162,12 @@
                 </a>
                 <p class="lede">@Localizer["Home_InstaLede"]</p>
                 <a class="btn btn-primary insta-cta" href="@Store.InstagramUrl" target="_blank" rel="noopener">@Localizer["Home_InstaCta"]</a>
+                <svg class="ot-tag" viewBox="0 0 118 78" fill="none" stroke-linecap="round" aria-hidden="true">
+                    <path stroke="var(--ot-orange)" stroke-width="5" d="M7 62Q41 48 94 56L36 68Q67 62 102 65"/>
+                    <path stroke="currentColor" stroke-width="7" d="M39 15C21 9 0 53 19 51S59 6 32 21M46 24L98 9M72 15L50 54"/>
+                    <path stroke="currentColor" stroke-width="3" d="M82 35l6 8 7-15 4 12 11-9-6 15-20 3zM12 18l-6-5m14-1-1-7M74 63v9"/>
+                    <circle cx="110" cy="56" r="2" fill="currentColor"/>
+                </svg>
             </div>
             <div class="grid6" aria-hidden="true">
                 @foreach (var brand in _instaBrands)

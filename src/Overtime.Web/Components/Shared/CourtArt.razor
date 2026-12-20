@@ -1,0 +1,34 @@
+<svg class="court-art" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+     stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    @switch (Design)
+    {
+        case "bucket":
+            <path d="M14 53V14H86V53M35 41V28H65V41"/>
+            <path d="M24 49 34 87M76 49 66 87M27 60l20 25m-6-35 25 32M73 60 53 85m6-35L34 82M24 49l32 36m20-36L44 85" stroke-width="2.7"/>
+            <path d="M18 48H82" stroke="var(--ot-orange)" stroke-width="8"/>
+            break;
+        case "kicks":
+            <path d="M12 58 21 27q14 14 24-3l19 22 20 8q9 3 7 17L75 77H11Z"/>
+            <path d="M12 65q54 10 78-2M19 40q10 0 18 15l17-8M11 84h41m10 0h7"/>
+            <path d="m50 32-10 6m17 1-10 6m17 1-10 6" stroke="var(--ot-orange)"/>
+            break;
+        case "bolt":
+            <path d="m61 7-43 50 25-3-10 39 50-58-28 6Z" fill="var(--ot-orange)"/>
+            <path d="m22 26-8-8m19 1-2-9m45 58 11 5m-20 4 5 12"/>
+            break;
+        case "crown":
+            <path d="m12 34 21 11 16-30 13 29 27-24-11 46-58 6Z" fill="var(--ot-orange)"/>
+            <path d="m22 82 54-7M11 20l-4-8m66 6 4-9M49 71v18m10-21v11M39 53l6 6 13-11"/>
+            break;
+        case "ball":
+            <g transform="rotate(-26 50 50)">
+                <circle cx="50" cy="50" r="39" fill="var(--ot-orange)"/>
+                <path d="M11 50h78M50 11v78M23 22q29 28 0 56M77 22q-29 28 0 56"/>
+            </g>
+            break;
+    }
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public string Design { get; set; } = "";
+}

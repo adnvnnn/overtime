@@ -365,7 +365,25 @@
     background:radial-gradient(ellipse at 18% 48%, color-mix(in srgb,var(--accent) 13%,transparent), transparent 58%);
   }
   .hero h1 span{
-    background:linear-gradient(transparent 76%,color-mix(in srgb,var(--accent) 15%,transparent) 76% 91%,transparent 91%);
+    position:relative;
+  }
+  .hero h1 span::after{
+    content:""; position:absolute; inset-inline:-8%; bottom:-.09em; height:.24em;
+    background:var(--ot-orange); pointer-events:none;
+    clip-path:polygon(0 44%,18% 21%,91% 0,100% 14%,43% 55%,89% 46%,95% 55%,12% 100%,23% 68%);
+  }
+  #categories .street-label svg{ color:#281939; fill:var(--ot-orange); }
+  #banners .street-label svg{ color:#281939; fill:#ffb447; }
+  .insta .ot-tag{
+    display:inline-block; width:clamp(68px,8vw,104px); vertical-align:middle;
+    margin-inline-start:18px; color:var(--accent); transform:rotate(-7deg); pointer-events:none;
+  }
+  @media (max-width:480px){
+    .insta .ot-tag{ display:none; }
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1 span::after{ transform-origin:right; animation:paint-stroke .42s .25s ease-out backwards; }
+    @keyframes paint-stroke{ from{ transform:scaleX(0); } }
   }
   .hero-stats{
     width:fit-content; padding:16px 0; border-block:1px solid var(--line);
