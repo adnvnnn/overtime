@@ -118,20 +118,8 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
 
 /* Streetball artwork */
 .hero { position:relative; isolation:isolate; }
-.hero-art .ot-emblem {
-  position:absolute; z-index:2; pointer-events:none; top:3%; inset-inline-end:3%;
-  width:min(14%,72px); height:auto; aspect-ratio:46/52; filter:drop-shadow(0 5px 3px #180e302f);
-}
 .eyebrow.street-label::before { content:none; }
 .street-label svg { width:28px; height:28px; flex:none; transform:rotate(-9deg); }
-.hero .street-label svg { fill:#ffb447; color:#281939; transform:rotate(9deg); }
-.court-marks {
-  display:flex; width:fit-content; gap:14px; align-items:center; color:var(--ink-soft);
-  border-top:1px dashed var(--line); padding-top:14px; margin-top:6px;
-}
-.court-marks svg { width:24px; height:24px; }
-.court-marks svg:first-child { fill:#ff873e; color:#281939; }
-.court-marks svg:nth-child(2) { color:var(--accent); transform:rotate(-10deg); }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) {
   .street-label svg { transition:transform .35s var(--ease-out); }
   .sec-head:hover .street-label svg { transform:rotate(8deg) translateY(-2px); }
@@ -148,7 +136,6 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
 }
 .usage-copy { width:46%; padding:clamp(24px,3.2vw,48px) 4% 40px 0; }
 .usage-copy p { display:flex; gap:8px; align-items:center; color:#ffab69; font-size:14px; font-weight:700; }
-.usage-copy svg { width:24px; height:24px; }
 .usage-copy h2 { margin:12px 0 22px; font-size:clamp(21px,2.25vw,32px); color:inherit; }
 .finder-fields { display:grid; grid-template-columns:2fr 3fr; gap:12px; }
 .finder-fields label {
@@ -234,18 +221,12 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
   background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface) 65%);
 }
 .cat .court-art {
-  position:absolute; z-index:-1; width:45%; max-width:128px;
-  bottom:-10%; left:-7%; transform:rotate(-16deg); opacity:.32; color:var(--accent);
+  display:block; width:58px; height:58px; margin:0 auto 12px; color:var(--accent);
 }
 .cat::after {
   content:""; position:absolute; top:10px; right:10px; width:34px; height:23px;
   background:radial-gradient(circle,var(--accent) 1.4px,transparent 1.6px) 0 0/7px 7px;
   opacity:.32;
-}
-.promo-banner .court-art {
-  position:absolute; top:12px; left:12px; width:clamp(46px,5vw,72px);
-  z-index:1; color:#251a35; transform:rotate(-13deg);
-  filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 2px white) drop-shadow(0 -2px white) drop-shadow(0 4px 5px #20172d40);
 }
 .insta { position:relative; isolation:isolate; overflow:hidden; }
 .insta-mural {
@@ -255,21 +236,14 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
   background-size:30px 30px; color:color-mix(in srgb,var(--accent) 16%,transparent);
   mask-image:linear-gradient(115deg,black 25%,transparent 76%);
 }
-.insta-mural .court-art {
-  position:absolute; width:32%; left:35%; bottom:-6%; transform:rotate(-12deg);
-  color:var(--accent); opacity:.33;
-}
 @media (max-width:640px) {
-  .cat .court-art { width:42%; bottom:0; left:-9%; }
   .shot-trail { width:23%; }
   .shot-trail .court-art { width:26px; }
   .shot-trail svg:last-child { height:22px; }
-  .insta-mural .court-art { left:0; top:0; width:34%; opacity:.17; }
   .insta .ot-tag { display:block; width:66px; margin:12px 0 0; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .court-art { transition:transform .42s var(--ease-out),opacity .32s; }
-  .cat:hover .court-art { transform:rotate(-6deg) translateY(-6%); opacity:.54; }
-  .promo-banner:hover .court-art { transform:rotate(5deg) scale(1.06); }
+  .cat:hover .court-art { transform:translateY(-3px) rotate(-5deg); }
   .carousel-container:hover .shot-trail .court-art { transform:rotate(-90deg); }
 }

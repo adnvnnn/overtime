@@ -92,5 +92,5 @@ main::after, .login-shell::after {
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .ot-emblem { transition:transform .36s cubic-bezier(.2,.85,.32,1.4); }
-  :is(.brand,.sidebar-brand,.login-brand,.hero-art):hover .ot-emblem { transform:rotate(14deg) translateY(-2px); }
+  :is(.brand,.sidebar-brand,.login-brand):hover .ot-emblem { transform:rotate(14deg) translateY(-2px); }
 }

@@ -20,7 +20,7 @@
     <div class="wrap">
         <div class="sec-head">
             <div>
-                <p class="eyebrow street-label"><Icon Name="spray" aria-hidden="true" />@Localizer["Products_Eyebrow"]</p>
+                <p class="eyebrow">@Localizer["Products_Eyebrow"]</p>
                 <h1>@(_usage is null ? Localizer["Products_Heading"] : Localizer["Usage_Heading", _usage.Name])</h1>
             </div>
             <p class="lede" role="status">@_countText</p>
@@ -98,7 +98,6 @@
         @if (_products.Count == 0)
         {
             <div class="catalog-empty">
-                <Icon Name="search" Class="ic" />
                 <p>@Localizer["Products_EmptyMessage"]</p>
                 <button type="button" class="btn btn-ghost btn-sm" @onclick="ResetFilters">@Localizer["Products_ClearFilters"]</button>
             </div>

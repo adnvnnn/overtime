@@ -12,11 +12,10 @@
 
 <PageTitle>@Localizer["Home_PageTitle"]</PageTitle>
 
-<div id="top"></div>
 <section class="hero" id="home">
     <div class="wrap">
         <div>
-            <p class="eyebrow street-label"><Icon Name="street-crown" aria-hidden="true" />@Localizer["Home_HeroEyebrow"]</p>
+            <p class="eyebrow">@Localizer["Home_HeroEyebrow"]</p>
             <h1>@((MarkupString)Localizer["Home_HeroTitle"].Value)</h1>
             <p class="lede hero-lede">
                 @Localizer["Home_HeroLede"]
@@ -32,7 +31,6 @@
             </div>
         </div>
         <div class="hero-art">
-            <span class="ot-emblem" aria-hidden="true"></span>
             <div class="hero-slides" @ref="_heroSlidesRef">
                 @for (int i = 0; i < _heroBanners.Count; i++)
                 {
@@ -73,7 +71,7 @@
         {
             @for (var j = 0; j < _tickerItems.Count; j++)
             {
-                <span><Icon Name="@(j % 2 == 0 ? "basketball" : "spray")" />@_tickerItems[j]</span>
+                <span>@_tickerItems[j]</span>
             }
         }
     </div>
@@ -85,7 +83,7 @@
     <div class="wrap">
         <div class="sec-head">
             <div>
-                <p class="eyebrow street-label"><Icon Name="basketball" aria-hidden="true" />@Localizer["Common_Categories"]</p>
+                <p class="eyebrow">@Localizer["Common_Categories"]</p>
                 <h2>@Localizer["Home_CategoriesHeading"]</h2>
             </div>
             <p class="lede">@Localizer["Home_CategoriesLede"]</p>
@@ -93,22 +91,18 @@
         <div class="cats">
             <a class="cat" href="/products?cat=men">
                 <CourtArt Design="bucket" />
-                <Icon Name="mars" Class="ic" />
                 <b>@Localizer["Common_CategoryMen"]</b><span>Men</span>
             </a>
             <a class="cat" href="/products?cat=women">
                 <CourtArt Design="kicks" />
-                <Icon Name="venus" Class="ic" />
                 <b>@Localizer["Common_CategoryWomen"]</b><span>Women</span>
             </a>
             <a class="cat" href="/products?cat=kids">
                 <CourtArt Design="bolt" />
-                <Icon Name="baby" Class="ic" />
                 <b>@Localizer["Common_CategoryKids"]</b><span>Kids</span>
             </a>
             <a class="cat" href="/products?cat=limited-edition">
                 <CourtArt Design="crown" />
-                <Icon Name="gem" Class="ic" />
                 <b>@Localizer["Common_CategoryLimited"]</b><span>Limited</span>
             </a>
         </div>
@@ -121,7 +115,7 @@
     <div class="wrap">
         <div class="sec-head">
             <div>
-                <p class="eyebrow street-label"><Icon Name="street-crown" aria-hidden="true" />@Localizer["Home_BannersEyebrow"]</p>
+                <p class="eyebrow">@Localizer["Home_BannersEyebrow"]</p>
                 <h2>@Localizer["Home_BannersHeading"]</h2>
             </div>
         </div>
@@ -130,7 +124,6 @@
             {
                 <a class="promo-banner" href="@banner.LinkUrl">
                     <img src="@banner.ImageUrl" alt="@banner.Title" loading="lazy">
-                    <CourtArt Design="@((banner.DisplayOrder % 3) switch { 0 => "ball", 1 => "bolt", _ => "crown" })" />
                     @if (!string.IsNullOrEmpty(banner.Badge))
                     {
                         <span class="promo-banner-badge">@banner.Badge</span>
@@ -152,14 +145,11 @@
 <section id="instagram">
     <div class="wrap">
         <div class="insta">
-            <div class="insta-mural" aria-hidden="true">
-                <CourtArt Design="bucket" />
-            </div>
+            <div class="insta-mural" aria-hidden="true"></div>
             <div>
                 <p class="eyebrow street-label"><Icon Name="spray" aria-hidden="true" />@Localizer["Home_SocialEyebrow"]</p>
                 <h2 class="insta-heading">@Localizer["Home_InstaHeading"]</h2>
                 <a class="insta-handle" href="@Store.InstagramUrl" target="_blank" rel="noopener">
-                    <Icon Name="instagram" Class="ic" />
                     @Store.InstagramHandle@@
                 </a>
                 <p class="lede">@Localizer["Home_InstaLede"]</p>
