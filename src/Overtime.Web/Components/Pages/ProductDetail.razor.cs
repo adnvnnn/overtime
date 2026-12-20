@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.JSInterop;
 using Overtime.Data.Entities;
 using Overtime.Data.Entities.Catalog;
@@ -42,9 +42,9 @@ public partial class ProductDetail
     private bool _reviewSubmitting;
 
     [CascadingParameter]
-    private HttpContext? HttpContext { get; set; }
+    private Task<AuthenticationState> Authentication { get; set; } = default!;
 
-    private string LoginUrl => $"/account/login?returnUrl={Uri.EscapeDataString($"/product/{Slug}")}";
+    private string LoginUrl => $"/account/login?returnUrl={Uri.EscapeDataString($"/product/{Uri.EscapeDataString(Slug)}#reviews")}";
 
     private string CategoryLine => Product is null ? "" : string.Join(" · ",
         new[] { Product.Brand?.Name, string.Join("، ", Product.Categories.Select(c => c.Name)), string.Join("، ", Product.Usages.Select(u => u.Name)) }
@@ -59,8 +59,18 @@ public partial class ProductDetail
 
     protected override async Task OnParametersSetAsync()
     {
-        if (_loadedSlug == Slug)
-            return;
+        var state = Authentication;
+        var user = (await state).User;
+        if (state != Authentication) return;
+
+        int? userId = user.Identity?.IsAuthenticated == true &&
+            int.TryParse(user.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var id) ? id : null;
+        if (_loadedSlug == Slug && _userId == userId) return;
+
+        _userId = userId;
+        _myReview = null;
+        _formRating = 0;
+        _formComment = "";
         _loadedSlug = Slug;
 
         var product = await ProductService.GetBySlugAsync(Slug);
@@ -78,7 +88,6 @@ public partial class ProductDetail
         _shake = false;
         _related = await ProductService.GetRelatedAsync(product.Id, 3);
 
-        ExtractUserId();
         await LoadReviews();
     }
 
@@ -154,24 +163,22 @@ public partial class ProductDetail
             : Localizer["ProductCard_AddedToCart", Product.Name].Value);
     }
 
-    private void ExtractUserId()
-    {
-        var claim = HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        _userId = int.TryParse(claim, out var id) ? id : null;
-    }
-
     private async Task LoadReviews()
     {
         if (Product is null)
             return;
         _reviews = await ReviewService.GetProductReviewsAsync(Product.Id);
-        (_avgRating, _reviewCount) = await ReviewService.GetRatingSummaryAsync(Product.Id);
+        _reviewCount = _reviews.Count;
+        _avgRating = _reviewCount == 0 ? 0 : _reviews.Average(r => r.Rating);
 
-        if (_userId is not null)
+        if (_userId is int userId)
         {
-            _myReview = await ReviewService.GetUserReviewAsync(Product.Id, _userId.Value);
-            _formRating = _myReview?.Rating ?? 0;
-            _formComment = _myReview?.Comment ?? "";
+            var productId = Product.Id;
+            var review = await ReviewService.GetUserReviewAsync(productId, userId);
+            if (_userId != userId || Product.Id != productId) return;
+            _myReview = review;
+            _formRating = 0;
+            _formComment = "";
         }
     }
 
@@ -179,15 +186,33 @@ public partial class ProductDetail
 
     private async Task SubmitReview()
     {
-        if (Product is null || _userId is null || _formRating < 1 || _reviewSubmitting)
+        if (Product is null || _userId is not int userId || _myReview is not null || _formRating < 1 || _reviewSubmitting)
             return;
 
         _reviewSubmitting = true;
-        await ReviewService.SubmitReviewAsync(Product.Id, _userId.Value, _formRating,
-            string.IsNullOrWhiteSpace(_formComment) ? null : _formComment.Trim());
-        await LoadReviews();
-        _reviewSubmitting = false;
-        ToastService.ShowMessage(Localizer["PDP_ReviewSubmitted"].Value);
+        try
+        {
+            var added = await ReviewService.SubmitReviewAsync(Product.Id, userId, _formRating,
+                string.IsNullOrWhiteSpace(_formComment) ? null : _formComment.Trim());
+            await LoadReviews();
+            ToastService.ShowMessage(Localizer[added ? "PDP_ReviewSubmitted" : "PDP_ReviewExists"].Value);
+        }
+        finally { _reviewSubmitting = false; }
+    }
+
+    private async Task CancelReview()
+    {
+        if (Product is null || _userId is not int userId || _reviewSubmitting ||
+            _myReview is not { Status: ReviewStatus.Pending } review) return;
+
+        _reviewSubmitting = true;
+        try
+        {
+            var cancelled = await ReviewService.CancelPendingAsync(review.Id, Product.Id, userId);
+            await LoadReviews();
+            ToastService.ShowMessage(Localizer[cancelled ? "PDP_ReviewCancelled" : "PDP_ReviewChanged"].Value);
+        }
+        finally { _reviewSubmitting = false; }
     }
 
     public async ValueTask DisposeAsync()

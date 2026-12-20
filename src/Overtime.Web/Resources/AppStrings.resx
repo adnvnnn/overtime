@@ -245,14 +245,19 @@
   <data name="PDP_StarAriaLabel" xml:space="preserve"><value>{0} ستاره</value></data>
   <data name="PDP_CommentPlaceholder" xml:space="preserve"><value>نظر شما درباره این محصول (اختیاری)</value></data>
   <data name="PDP_SubmitReview" xml:space="preserve"><value>ثبت نظر</value></data>
-  <data name="PDP_EditReview" xml:space="preserve"><value>ویرایش نظر</value></data>
-  <data name="PDP_NoReviewsYet" xml:space="preserve"><value>هنوز نظری برای این محصول ثبت نشده است. اولین نفر باشید!</value></data>
+  <data name="PDP_CancelReview" xml:space="preserve"><value>لغو ارسال نظر</value></data>
+  <data name="PDP_ReviewExists" xml:space="preserve"><value>قبلاً برای این محصول نظر ثبت کرده‌اید.</value></data>
+  <data name="PDP_ReviewCancelled" xml:space="preserve"><value>ارسال نظر لغو شد.</value></data>
+  <data name="PDP_ReviewChanged" xml:space="preserve"><value>این نظر دیگر در انتظار تأیید نیست.</value></data>
+  <data name="PDP_ReviewApproved" xml:space="preserve"><value>نظر شما برای این محصول منتشر شده است.</value></data>
+  <data name="PDP_ReviewScore" xml:space="preserve"><value>امتیاز شما {0} از ۵</value></data>
+  <data name="PDP_NoReviewsYet" xml:space="preserve"><value>هنوز نظری برای این محصول منتشر نشده است.</value></data>
   <data name="PDP_RelatedEyebrow" xml:space="preserve"><value>محصولات مشابه</value></data>
   <data name="PDP_RelatedHeading" xml:space="preserve"><value>شاید این مدل‌ها را هم بپسندید</value></data>
   <data name="PDP_SelectSizeFirst" xml:space="preserve"><value>لطفاً ابتدا سایز را انتخاب کنید</value></data>
   <data name="PDP_InsufficientStock" xml:space="preserve"><value>موجودی این سایز کافی نیست</value></data>
   <data name="PDP_PartialAdd" xml:space="preserve"><value>تنها {0} عدد از {1} به دلیل محدودیت موجودی اضافه شد</value></data>
-  <data name="PDP_ReviewSubmitted" xml:space="preserve"><value>نظر شما ثبت شد</value></data>
+  <data name="PDP_ReviewSubmitted" xml:space="preserve"><value>نظر شما در انتظار تأیید مدیر است.</value></data>
 
   <!-- Carousel -->
   <data name="Carousel_Eyebrow" xml:space="preserve"><value>محصولات برجسته</value></data>
@@ -444,4 +449,5 @@
   <data name="Checkout_ShippingNote" xml:space="preserve"><value>هزینه ارسال در جمع کالاها محاسبه نشده است.</value></data>
   <data name="Products_PriceRange" xml:space="preserve"><value>محدوده قیمت</value></data>
   <data name="Products_ResetPrice" xml:space="preserve"><value>حذف محدودیت قیمت</value></data>
+  <data name="PDP_ReviewRejected" xml:space="preserve"><value>نظر شما تأیید نشد. برای هر محصول فقط یک نظر می‌توانید ثبت کنید.</value></data>
 </root>

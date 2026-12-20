@@ -1,3 +1,4 @@
+@using Overtime.Data.Entities.Catalog
 @page "/product/{Slug}"
 @using Overtime.Web.Services.Cart
 @using Overtime.Web.Services.Catalog
@@ -79,8 +80,8 @@
                         <span class="stars">
                             <Icon Name="star" /><Icon Name="star" /><Icon Name="star" /><Icon Name="star" /><Icon Name="star" />
                         </span>
-                        <span>@Product.Rating.ToFa(1)</span>
-                        <span>@Localizer["PDP_ReviewCountSuffix", Product.ReviewCount.ToFa()]</span>
+                        <span>@_avgRating.ToFa(1)</span>
+                        <span>@Localizer["PDP_ReviewCountSuffix", _reviewCount.ToFa()]</span>
                     </div>
                     <div class="pdp-price">@Product.Price.ToFa()<small>@Localizer["Common_Toman"]</small></div>
 
@@ -128,7 +129,7 @@
                 </div>
             </div>
 
-            <div class="pdp-reviews">
+            <div class="pdp-reviews" id="reviews">
                 <div class="reviews-head">
                     <h2>@Localizer["PDP_ReviewsHeading"]</h2>
                     @if (_reviewCount > 0)
@@ -146,29 +147,53 @@
                     }
                 </div>
 
-                @if (_userId is null)
-                {
-                    <p class="reviews-login-cta">@Localizer["PDP_LoginPromptPrefix"] <a href="@LoginUrl">@Localizer["PDP_LoginPromptLink"]</a> @Localizer["PDP_LoginPromptSuffix"]</p>
-                }
-                else
-                {
-                    <div class="review-form">
-                        <label>@Localizer["PDP_YourRatingLabel"]</label>
-                        <div class="star-picker" role="radiogroup" aria-label="@Localizer["PDP_YourRatingLabel"]">
-                            @for (var i = 1; i <= 5; i++)
-                            {
-                                var value = i;
-                                <button type="button" class="star-btn @(value <= _formRating ? "on" : "")" aria-label="@Localizer["PDP_StarAriaLabel", value.ToFa()]" @onclick="() => SetFormRating(value)">
-                                    <Icon Name="star" />
+                <AuthorizeView>
+                    <NotAuthorized>
+                        <p class="reviews-login-cta">@Localizer["PDP_LoginPromptPrefix"] <a href="@LoginUrl" data-enhance-nav="false">@Localizer["PDP_LoginPromptLink"]</a> @Localizer["PDP_LoginPromptSuffix"]</p>
+                    </NotAuthorized>
+                    <Authorized>
+                        @if (_myReview is { } review)
+                        {
+                            <div class="review-form review-status" role="status">
+                                @if (review.Status == ReviewStatus.Pending)
+                                {
+                                    <strong>@Localizer["PDP_ReviewSubmitted"]</strong>
+                                    <span>@Localizer["PDP_ReviewScore", review.Rating.ToFa()]</span>
+                                    @if (!string.IsNullOrWhiteSpace(review.Comment))
+                                    {
+                                        <p dir="auto">@review.Comment</p>
+                                    }
+                                    <button type="button" class="btn btn-ghost btn-sm" disabled="@_reviewSubmitting" @onclick="CancelReview">
+                                        @Localizer["PDP_CancelReview"]
+                                    </button>
+                                }
+                                else
+                                {
+                                    <span>@Localizer[review.Status == ReviewStatus.Approved ? "PDP_ReviewApproved" : "PDP_ReviewRejected"]</span>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="review-form">
+                                <label>@Localizer["PDP_YourRatingLabel"]</label>
+                                <div class="star-picker" role="radiogroup" aria-label="@Localizer["PDP_YourRatingLabel"]">
+                                    @for (var i = 1; i <= 5; i++)
+                                    {
+                                        var value = i;
+                                        <button type="button" class="star-btn @(value <= _formRating ? "on" : "")" aria-label="@Localizer["PDP_StarAriaLabel", value.ToFa()]" @onclick="() => SetFormRating(value)">
+                                            <Icon Name="star" />
+                                        </button>
+                                    }
+                                </div>
+                                <textarea class="review-comment" rows="3" placeholder="@Localizer["PDP_CommentPlaceholder"]" @bind="_formComment"></textarea>
+                                <button class="btn btn-primary btn-sm" type="button" disabled="@(_formRating < 1 || _reviewSubmitting)" @onclick="SubmitReview">
+                                    @Localizer["PDP_SubmitReview"]
                                 </button>
-                            }
-                        </div>
-                        <textarea class="review-comment" rows="3" placeholder="@Localizer["PDP_CommentPlaceholder"]" @bind="_formComment"></textarea>
-                        <button class="btn btn-primary btn-sm" type="button" disabled="@(_formRating < 1 || _reviewSubmitting)" @onclick="SubmitReview">
-                            @(_myReview is null ? Localizer["PDP_SubmitReview"] : Localizer["PDP_EditReview"])
-                        </button>
-                    </div>
-                }
+                            </div>
+                        }
+                    </Authorized>
+                </AuthorizeView>
 
                 @if (_reviews.Count == 0)
                 {
