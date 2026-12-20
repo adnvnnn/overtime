@@ -3,6 +3,7 @@
 @attribute [Authorize]
 @using Microsoft.AspNetCore.Authorization
 @using Overtime.Web.Services.Users
+@inject IranLocations Locations
 @inject AddressService AddressService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<AppStrings> Localizer
@@ -13,13 +14,13 @@
     <nav class="breadcrumb" aria-label="@Localizer["Products_BreadcrumbAria"]">
         <a href="/">@Localizer["Common_Home"]</a>
         <span>/</span>
-        <a href="/account">@Localizer["Common_Account"]</a>
+        <a href="@Destination">@Localizer[FromCheckout ? "Cart_CheckoutBtn" : "Common_Account"]</a>
         <span>/</span>
         <span class="cur">@(IsNew ? Localizer["AddressForm_NewAddressBreadcrumb"] : Localizer["AddressForm_EditTitle"])</span>
     </nav>
 </div>
 
-<section class="account-section">
+<section class="account-section address-page">
     <div class="wrap">
         <div class="address-form-container">
             <h1>@(IsNew ? Localizer["AddressForm_AddHeading"] : Localizer["AddressForm_EditTitle"])</h1>
@@ -28,56 +29,76 @@
                 <DataAnnotationsValidator />
 
                 <div class="form-group">
-                    <label>@Localizer["AddressForm_RecipientNameLabel"]</label>
-                    <InputText @bind-Value="FormModel.RecipientName" placeholder="@Localizer["AddressForm_FullNamePlaceholder"]" />
+                    <label for="address-RecipientName">@Localizer["AddressForm_RecipientNameLabel"]</label>
+                    <InputText id="address-RecipientName" @bind-Value="FormModel.RecipientName" placeholder="@Localizer["AddressForm_FullNamePlaceholder"]" />
                     <ValidationMessage For="() => FormModel.RecipientName" />
                 </div>
 
                 <div class="form-group">
-                    <label>@Localizer["AddressForm_PhoneLabel"]</label>
-                    <InputText @bind-Value="FormModel.PhoneNumber" type="tel" placeholder="@Localizer["AddressForm_PhonePlaceholder"]" dir="ltr" />
+                    <label for="address-PhoneNumber">@Localizer["AddressForm_PhoneLabel"]</label>
+                    <InputText id="address-PhoneNumber" @bind-Value="FormModel.PhoneNumber" type="tel" placeholder="@Localizer["AddressForm_PhonePlaceholder"]" dir="ltr" />
                     <ValidationMessage For="() => FormModel.PhoneNumber" />
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>@Localizer["AddressForm_ProvinceLabel"]</label>
-                        <InputText @bind-Value="FormModel.Province" placeholder="@Localizer["AddressForm_ProvincePlaceholder"]" />
-                        <ValidationMessage For="() => FormModel.Province" />
+                <div class="form-group">
+                    <label for="address-Province">@Localizer["AddressForm_ProvinceLabel"]</label>
+                    <div class="address-choice">
+                        <InputSelect id="address-Province" @bind-Value="FormModel.Province"
+                                     @bind-Value:after="ResetCity">
+                            <option value="">@Localizer["AddressForm_ProvincePlaceholder"]</option>
+                            @foreach (var province in Locations.Provinces)
+                            {
+                                <option value="@province">@province</option>
+                            }
+                            @if (FormModel.OriginalProvince is { } previous && !Locations.Provinces.Contains(previous))
+                            {
+                                <option value="@previous">@previous</option>
+                            }
+                        </InputSelect>
                     </div>
-                    <div class="form-group">
-                        <label>@Localizer["AddressForm_CityLabel"]</label>
-                        <InputText @bind-Value="FormModel.City" placeholder="@Localizer["AddressForm_CityPlaceholder"]" />
-                        <ValidationMessage For="() => FormModel.City" />
+                    <ValidationMessage For="() => FormModel.Province" />
+                </div>
+                <div class="form-group">
+                    <label for="address-City">@Localizer["AddressForm_CityLabel"]</label>
+                    <div class="address-choice">
+                        <InputSelect @key="FormModel.Province" id="address-City" @bind-Value="FormModel.City"
+                                     disabled="@string.IsNullOrEmpty(FormModel.Province)">
+                            <option value="">@Localizer["AddressForm_CityPlaceholder"]</option>
+                            @foreach (var city in Locations.CitiesFor(FormModel.Province))
+                            {
+                                <option value="@city">@city</option>
+                            }
+                            @if (FormModel.Province == FormModel.OriginalProvince && FormModel.OriginalCity is { } priorCity
+                                && !Locations.CitiesFor(FormModel.Province).Contains(priorCity))
+                            {
+                                <option value="@priorCity">@priorCity</option>
+                            }
+                        </InputSelect>
                     </div>
+                    <ValidationMessage For="() => FormModel.City" />
                 </div>
 
                 <div class="form-group">
-                    <label>@Localizer["AddressForm_DistrictLabel"]</label>
-                    <InputText @bind-Value="FormModel.District" placeholder="@Localizer["AddressForm_DistrictPlaceholder"]" />
+                    <label for="address-District">@Localizer["AddressForm_DistrictLabel"]</label>
+                    <InputText id="address-District" @bind-Value="FormModel.District" placeholder="@Localizer["AddressForm_DistrictPlaceholder"]" />
                     <ValidationMessage For="() => FormModel.District" />
                 </div>
 
                 <div class="form-group">
-                    <label>@Localizer["AddressForm_Address1Label"]</label>
-                    <InputText @bind-Value="FormModel.Address1" placeholder="@Localizer["AddressForm_Address1Placeholder"]" />
-                    <ValidationMessage For="() => FormModel.Address1" />
-                </div>
-
-                <div class="form-group">
-                    <label>@Localizer["AddressForm_Address2Label"]</label>
-                    <InputText @bind-Value="FormModel.Address2" placeholder="@Localizer["AddressForm_Address2Placeholder"]" />
-                </div>
-
-                <div class="form-group">
-                    <label>@Localizer["AddressForm_PostalCodeLabel"]</label>
-                    <InputText @bind-Value="FormModel.PostalCode" placeholder="@Localizer["AddressForm_PostalCodePlaceholder"]" dir="ltr" />
+                    <label for="address-PostalCode">@Localizer["AddressForm_PostalCodeLabel"]</label>
+                    <InputText id="address-PostalCode" @bind-Value="FormModel.PostalCode" placeholder="@Localizer["AddressForm_PostalCodePlaceholder"]" dir="ltr" />
                     <ValidationMessage For="() => FormModel.PostalCode" />
                 </div>
 
+                <div class="form-group full-address">
+                    <label for="address-Address1">@Localizer["AddressForm_Address1Label"]</label>
+                    <InputText id="address-Address1" @bind-Value="FormModel.Address1" placeholder="@Localizer["AddressForm_Address1Placeholder"]" />
+                    <ValidationMessage For="() => FormModel.Address1" />
+                </div>
+
                 <div class="form-group checkbox">
-                    <InputCheckbox @bind-Value="FormModel.IsDefault" />
-                    <label>@Localizer["AddressForm_SetDefaultLabel"]</label>
+                    <InputCheckbox id="address-IsDefault" @bind-Value="FormModel.IsDefault" />
+                    <label for="address-IsDefault">@Localizer["AddressForm_SetDefaultLabel"]</label>
                 </div>
 
                 <div class="form-actions">

@@ -34,6 +34,7 @@ builder.Services.AddScoped<UsageService>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<AddressService>();
+builder.Services.AddSingleton<IranLocations>();
 builder.Services.AddScoped<ToastService>();
 builder.Services.AddScoped<OtpService>();
 builder.Services.AddScoped<ReviewService>();

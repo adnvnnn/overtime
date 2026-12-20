@@ -78,8 +78,8 @@
 </section>
 
 @code {
-    [CascadingParameter]
-    public HttpContext HttpContext { get; set; } = default!;
+    [Inject]
+    private Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider Auth { get; set; } = default!;
 
     private List<AddressLine> _addresses = [];
     private int _userId;
@@ -87,9 +87,9 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var userIdClaim = HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var userIdClaim = (await Auth.GetAuthenticationStateAsync()).User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (!int.TryParse(userIdClaim, out _userId))
-            NavigationManager.NavigateTo("/account/login");
+            NavigationManager.NavigateTo("/account/login", forceLoad: true);
         else
             await LoadAddresses();
     }
