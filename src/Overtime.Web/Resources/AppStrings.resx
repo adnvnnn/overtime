@@ -230,7 +230,7 @@
   <data name="PDP_ImageNumber" xml:space="preserve"><value>تصویر {0}</value></data>
   <data name="PDP_ProductImagesAria" xml:space="preserve"><value>تصاویر محصول</value></data>
   <data name="PDP_ReviewCountSuffix" xml:space="preserve"><value>({0} نظر)</value></data>
-  <data name="PDP_SizeLabel" xml:space="preserve"><value>سایز (اروپایی)</value></data>
+  <data name="PDP_SizeLabel" xml:space="preserve"><value>سایز</value></data>
   <data name="PDP_QtyLabel" xml:space="preserve"><value>تعداد</value></data>
   <data name="PDP_QtyDecreaseAria" xml:space="preserve"><value>کاهش تعداد</value></data>
   <data name="PDP_QtyIncreaseAria" xml:space="preserve"><value>افزایش تعداد</value></data>
