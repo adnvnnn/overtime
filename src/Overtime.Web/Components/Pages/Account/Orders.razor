@@ -55,6 +55,10 @@
                                 </div>
                             }
                         </div>
+                        @if (order.Shipping is { } shipping && order.Payment is { } payment)
+                        {
+                            <p class="order-address">@Localizer["Checkout_Shipping"] · @Localizer["Checkout_" + shipping] / @Localizer["Checkout_Payment"] · @Localizer["Checkout_" + payment]</p>
+                        }
                         @if (!string.IsNullOrEmpty(order.AddressSummary))
                         {
                             <p class="order-address">@Localizer["Orders_ShippingAddressPrefix", order.AddressSummary]</p>
@@ -71,16 +75,16 @@
 </section>
 
 @code {
-    [CascadingParameter]
-    public HttpContext HttpContext { get; set; } = default!;
+    [Inject]
+    private Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider Auth { get; set; } = default!;
 
     private List<OrderSummary> _orders = [];
 
     protected override async Task OnInitializedAsync()
     {
-        var userIdClaim = HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var userIdClaim = (await Auth.GetAuthenticationStateAsync()).User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (!int.TryParse(userIdClaim, out var userId))
-            NavigationManager.NavigateTo("/account/login");
+            NavigationManager.NavigateTo("/account/login", forceLoad: true);
         else
             _orders = await OrderService.GetUserOrdersAsync(userId);
     }

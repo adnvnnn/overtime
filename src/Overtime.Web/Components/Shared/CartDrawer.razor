@@ -1,11 +1,6 @@
 @implements IDisposable
-@using System.Security.Claims
 @using Overtime.Web.Services.Cart
-@using Overtime.Web.Services.Orders
-@using Overtime.Web.Services.Users
 @inject CartService CartService
-@inject OrderService OrderService
-@inject AddressService AddressService
 @inject ToastService ToastService
 @inject IStringLocalizer<AppStrings> Localizer
 
@@ -17,59 +12,7 @@
         <button class="cart-close" type="button" aria-label="@Localizer["Cart_CloseAria"]" @onclick="Close">✕</button>
     </div>
     <div class="cart-body">
-        @if (_orderNumber is not null)
-        {
-            <div class="cart-success">
-                <div class="ok">✓</div>
-                <h4>@Localizer["Cart_OrderPlaced"]</h4>
-                <p>@Localizer["Cart_DemoOrderNote"]</p>
-                <span class="ordno">@Localizer["Cart_DemoOrderNumber", _orderNumber]</span>
-                <button class="btn btn-ghost btn-sm" type="button" @onclick="Close">@Localizer["Common_Close"]</button>
-            </div>
-        }
-        else if (_isAddressSelection)
-        {
-            <div class="cart-checkout-step">
-                <h4>@Localizer["Cart_SelectAddressHeading"]</h4>
-                @if (_addresses.Count == 0)
-                {
-                    <div class="no-address">
-                        <p>@Localizer["Cart_NoAddresses"]</p>
-                        <button class="btn btn-primary btn-sm" type="button" @onclick="GoToAddAddress">@Localizer["Cart_AddNewAddress"]</button>
-                    </div>
-                }
-                else
-                {
-                    <div class="address-options">
-                        @foreach (var address in _addresses)
-                        {
-                            <div class="address-option @(_selectedAddressId == address.Id ? "selected" : "")" @onclick="() => SelectAddress(address.Id)">
-                                <input type="radio" name="address" value="@address.Id" @onchange="e => SelectAddress((int)e.Value!)" checked="@(_selectedAddressId == address.Id)" />
-                                <div class="option-content">
-                                    <strong>@address.RecipientName</strong>
-                                    <span class="address-text">@address.Address1</span>
-                                    @if (!string.IsNullOrEmpty(address.Address2))
-                                    {
-                                        <span class="address-text">@address.Address2</span>
-                                    }
-                                    <span class="address-text">@address.District، @address.City، @address.Province</span>
-                                </div>
-                                @if (address.IsDefault)
-                                {
-                                    <span class="badge-small">@Localizer["Cart_DefaultBadge"]</span>
-                                }
-                            </div>
-                        }
-                    </div>
-                    <button class="btn btn-ghost btn-sm" type="button" @onclick="GoToAddAddress">@Localizer["Cart_AddNewAddress"]</button>
-                }
-                <div class="checkout-buttons">
-                    <button class="btn btn-primary" type="button" disabled="@(_selectedAddressId is null)" @onclick="ConfirmCheckout">@Localizer["Cart_ConfirmContinue"]</button>
-                    <button class="btn btn-ghost" type="button" @onclick="CancelAddressSelection">@Localizer["Common_Cancel"]</button>
-                </div>
-            </div>
-        }
-        else if (_lines.Count == 0)
+        @if (_lines.Count == 0)
         {
             <div class="cart-empty">
                 <Icon Name="shopping-cart" />
@@ -106,43 +49,24 @@
             }
         }
     </div>
-    @if (_orderNumber is null && !_isAddressSelection)
-    {
-        <div class="cart-foot">
-            <div class="cart-subtotal"><span>@Localizer["Cart_Subtotal"]</span><b>@Subtotal.FormatToman()</b></div>
-            <button class="btn btn-primary cart-checkout" type="button" disabled="@(_lines.Count == 0)" @onclick="Checkout">@Localizer["Cart_CheckoutBtn"]</button>
-            <p class="cart-note">@Localizer["Cart_DemoPaymentNote"]</p>
-        </div>
-    }
+    <div class="cart-foot">
+        <div class="cart-subtotal"><span>@Localizer["Cart_Subtotal"]</span><b>@Subtotal.FormatToman()</b></div>
+        @if (_lines.Count > 0)
+        {
+            <a class="btn btn-primary cart-checkout" href="/checkout" data-enhance-nav="false">@Localizer["Cart_CheckoutBtn"]</a>
+        }
+        <p class="cart-note">@Localizer["Cart_DemoPaymentNote"]</p>
+    </div>
 </aside>
 
 @code {
     private List<CartLine> _lines = [];
-    private List<AddressLine> _addresses = [];
-    private string? _orderNumber;
-    private bool _isAddressSelection;
-    private int? _selectedAddressId;
-    private int? _userId;
     private long Subtotal => _lines.Sum(l => l.LineTotal);
-
-    [CascadingParameter]
-    private HttpContext? HttpContext { get; set; }
-
-    [Inject]
-    private NavigationManager? Navigator { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         CartService.Changed += OnChanged;
-        ExtractUserId();
         await Refresh();
-    }
-
-    private void ExtractUserId()
-    {
-        var userIdClaim = HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (int.TryParse(userIdClaim, out var userId))
-            _userId = userId;
     }
 
     private void OnChanged() => InvokeAsync(async () =>
@@ -161,57 +85,7 @@
     }
     private async Task Remove(int id) => await CartService.RemoveItemAsync(id);
 
-    private void Close()
-    {
-        _orderNumber = null;
-        _isAddressSelection = false;
-        CartService.CloseDrawer();
-    }
-
-    private async Task Checkout()
-    {
-        if (_userId is null)
-            Navigator?.NavigateTo($"/account/login?returnUrl={Uri.EscapeDataString("/account")}");
-        else
-        {
-            _addresses = await AddressService.GetUserAddressesAsync(_userId.Value);
-            _selectedAddressId = _addresses.FirstOrDefault()?.Id;
-            _isAddressSelection = true;
-        }
-    }
-
-    private void SelectAddress(int addressId)
-    {
-        _selectedAddressId = addressId;
-    }
-
-    private async Task ConfirmCheckout()
-    {
-        if (!_selectedAddressId.HasValue)
-            return;
-
-        var (number, error) = await OrderService.CheckoutAsync(_userId, _selectedAddressId.Value);
-        if (number is not null)
-        {
-            _orderNumber = number.ToFa();
-            _isAddressSelection = false;
-        }
-        else if (error is not null)
-        {
-            ToastService.ShowMessage(error);
-        }
-    }
-
-    private void CancelAddressSelection()
-    {
-        _isAddressSelection = false;
-        _selectedAddressId = null;
-    }
-
-    private void GoToAddAddress()
-    {
-        Navigator?.NavigateTo("/account/address/new");
-    }
+    private void Close() => CartService.CloseDrawer();
 
     private static string SwatchStyle(string swatch)
     {

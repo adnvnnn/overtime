@@ -1,0 +1,169 @@
+@using Overtime.Data.Entities.Orders
+@using Overtime.Data.Entities.Payments
+@page "/checkout"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@using System.Security.Claims
+@using Overtime.Web.Services.Cart
+@using Overtime.Web.Services.Users
+@using Overtime.Web.Services.Orders
+@inject AuthenticationStateProvider Auth
+@inject NavigationManager Nav
+@inject CartService Cart
+@inject AddressService Addresses
+@inject OrderService Orders
+@inject IStringLocalizer<AppStrings> Localizer
+@implements IDisposable
+
+<PageTitle>@Localizer["Cart_CheckoutBtn"] | Overtime</PageTitle>
+
+<section class="account-section">
+    <div class="wrap">
+        <div class="account-header">
+            <h1>@Localizer["Cart_CheckoutBtn"]</h1>
+        </div>
+        @if (_number is not null)
+        {
+            <div class="account-empty" role="status">
+                <h2>@Localizer["Cart_OrderPlaced"]</h2>
+                <p>@Localizer["Cart_DemoOrderNumber", _number.ToFa()]</p>
+                <p>@Localizer["Cart_DemoOrderNote"]</p>
+                <a class="btn btn-primary" href="/account/orders">@Localizer["AccountTabs_MyOrders"]</a>
+            </div>
+        }
+        else if (_lines is null)
+        {
+            <p role="status">@Localizer["Common_Loading"]</p>
+        }
+        else if (_lines.Count == 0)
+        {
+            <div class="account-empty">
+                <p>@Localizer["Cart_EmptyCart"]</p>
+                <a class="btn btn-primary" href="/products">@Localizer["Nav_ViewProducts"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="checkout-grid">
+                <div class="cart-checkout-step">
+                    <h2>@Localizer["Cart_SelectAddressHeading"]</h2>
+                    @if (_addresses.Count == 0)
+                    {
+                        <p>@Localizer["Cart_NoAddresses"]</p>
+                    }
+                    <div class="address-options">
+                        @foreach (var address in _addresses)
+                        {
+                            <label class="address-option @(_addressId == address.Id ? "selected" : "")">
+                                <input type="radio" name="address" checked="@(_addressId == address.Id)"
+                                       disabled="@_busy" @onchange="() => _addressId = address.Id" />
+                                <span class="option-content">
+                                    <strong>@address.RecipientName</strong>
+                                    <span>@address.Province، @address.City، @address.District، @address.Address1 @address.Address2</span>
+                                </span>
+                                @if (address.IsDefault)
+                                {
+                                    <span class="badge-small">@Localizer["Cart_DefaultBadge"]</span>
+                                }
+                            </label>
+                        }
+                    </div>
+                    <a class="btn btn-ghost" href="/account/address/new?checkout=true">@Localizer["Cart_AddNewAddress"]</a>
+                    @if (_addressId is not null)
+                    {
+                        <fieldset class="checkout-methods" disabled="@_busy">
+                            <legend>@Localizer["Checkout_Shipping"]</legend>
+                            @foreach (var method in Enum.GetValues<ShippingMethod>())
+                            {
+                                <label class="address-option @(_shipping == method ? "selected" : "")">
+                                    <input type="radio" name="shipping" value="@method" checked="@(_shipping == method)"
+                                           @onchange="() => _shipping = method" />
+                                    @Localizer["Checkout_" + method]
+                                </label>
+                            }
+                        </fieldset>
+                        <fieldset class="checkout-methods" disabled="@(_busy || _shipping is null)">
+                            <legend>@Localizer["Checkout_Payment"]</legend>
+                            @foreach (var method in Enum.GetValues<PaymentMethod>())
+                            {
+                                <label class="address-option @(_payment == method ? "selected" : "")">
+                                    <input type="radio" name="payment" value="@method" checked="@(_payment == method)"
+                                           @onchange="() => _payment = method" />
+                                    @Localizer["Checkout_" + method]
+                                </label>
+                            }
+                        </fieldset>
+                    }
+                </div>
+                <div>
+                    <h2>@Localizer["Common_Cart"]</h2>
+                    @foreach (var line in _lines)
+                    {
+                        <div class="cart-item">
+                            @if (!string.IsNullOrEmpty(line.Image))
+                            {
+                                <div class="cart-item-swatch"><img src="@line.Image" alt="" /></div>
+                            }
+                            <div class="cart-item-info">
+                                <b>@line.Name</b>
+                                <span>@Localizer["Cart_SizeInline"] @line.Size.ToFa() · @Localizer["PDP_QtyLabel"] @line.Qty.ToFa()</span>
+                            </div>
+                            <b>@line.LineTotal.FormatToman()</b>
+                        </div>
+                    }
+                    <div class="cart-subtotal"><span>@Localizer["Cart_Subtotal"]</span><b>@_lines.Sum(l => l.LineTotal).FormatToman()</b></div>
+                    <p class="cart-note">@Localizer["Checkout_ShippingNote"]</p>
+                    <p class="cart-note">@Localizer["Cart_DemoPaymentNote"]</p>
+                    @if (_error is not null)
+                    {
+                        <p role="alert">@_error</p>
+                    }
+                    <button class="btn btn-primary cart-checkout" disabled="@(_busy || _addressId is null || _shipping is null || _payment is null)" @onclick="Confirm">
+                        @Localizer["Checkout_Submit"]
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private List<CartLine>? _lines;
+    private List<AddressLine> _addresses = [];
+    private int _userId;
+    private int? _addressId;
+    private ShippingMethod? _shipping;
+    private PaymentMethod? _payment;
+    private string? _number, _error;
+    private bool _busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        if (!int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier), out _userId))
+        {
+            Nav.NavigateTo("/account/login?returnUrl=/checkout", forceLoad: true);
+            return;
+        }
+        _addresses = await Addresses.GetUserAddressesAsync(_userId);
+        _addressId = _addresses.FirstOrDefault()?.Id;
+        _lines = await Cart.GetLinesAsync();
+        Cart.Changed += Refresh;
+    }
+
+    private void Refresh() => InvokeAsync(async () =>
+    {
+        if (_busy || _number is not null) return;
+        _lines = await Cart.GetLinesAsync();
+        StateHasChanged();
+    });
+
+    private async Task Confirm()
+    {
+        if (_busy || _number is not null || _addressId is not int id || _shipping is not { } shipping || _payment is not { } payment) return;
+        _busy = true;
+        try { (_number, _error) = await Orders.CheckoutAsync(_userId, id, shipping, payment); }
+        finally { _busy = false; }
+    }
+
+    public void Dispose() => Cart.Changed -= Refresh;
+}

@@ -58,22 +58,6 @@ public class CartService(IDbContextFactory<AppDbContext> dbFactory, CartContext 
         return await db.CartItems.Where(i => i.CartId == cartContext.CartId).SumAsync(i => (int?)i.Qty) ?? 0;
     }
 
-    // Used by the one-click "add" button on product cards (no size picker there):
-    // picks the smallest still-in-stock size automatically.
-    public async Task<bool> QuickAddAsync(int productId)
-    {
-        await using var db = await dbFactory.CreateDbContextAsync();
-        var size = await db.ProductSizes
-            .Where(s => s.ProductId == productId && s.StockQty > 0)
-            .OrderBy(s => s.Size)
-            .FirstOrDefaultAsync();
-        if (size is null) return false;
-
-        var added = await AddItemAsync(db, productId, size.Size, 1, size.StockQty);
-        Changed?.Invoke();
-        return added > 0;
-    }
-
     // Returns how many units were actually added — may be less than requested (or zero)
     // when the cart already holds all the available stock for that size.
     public async Task<int> AddItemAsync(int productId, int size, int qty)
