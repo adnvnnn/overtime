@@ -73,7 +73,6 @@
   text-align:center; padding: 70px 20px; color: var(--muted);
 }
 .catalog-empty[hidden]{ display:none; }
-.catalog-empty .ic{ width:40px; height:40px; opacity:.5; }
 .catalog-empty p{ font-size: 15px; }
 
 .catalog-toolbar {
@@ -103,25 +102,25 @@
 .catalog-choice select:is(:hover,:focus),.catalog-choice select:has(option:checked:not(:first-child)) {
   border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent);
 }
-.catalog-choice option { background:var(--surface); color:var(--ink); }
+:is(.catalog-choice, .address-form) option { background:var(--surface); color:var(--ink); }
 /* Keep the platform picker where customizable selects are unavailable. */
 @supports (appearance:base-select) {
-  .catalog-choice select,.catalog-choice select::picker(select) { appearance:base-select; }
-  .catalog-choice select { align-items:center; }
-  .catalog-choice select::picker-icon { display:none; }
-  .catalog-choice select::picker(select) {
+  :is(.catalog-choice, .address-form) select,:is(.catalog-choice, .address-form) select::picker(select) { appearance:base-select; }
+  :is(.catalog-choice, .address-form) select { align-items:center; }
+  :is(.catalog-choice, .address-form) select::picker-icon { display:none; }
+  :is(.catalog-choice, .address-form) select::picker(select) {
     direction:rtl; margin-block:6px; padding:6px; border:1px solid var(--line);
     background:var(--surface); color:var(--ink); border-radius:16px; box-shadow:var(--shadow);
     max-height:min(320px,50dvh); overflow:auto;
   }
-  .catalog-choice option {
+  :is(.catalog-choice, .address-form) option {
     display:flex; align-items:center; gap:10px; padding:12px; border-radius:10px;
     font:inherit; cursor:pointer; overflow-wrap:anywhere;
   }
-  .catalog-choice option:is(:hover,:focus-visible) { background:var(--surface-2); }
-  .catalog-choice option:checked { background:var(--accent); color:var(--accent-ink); }
+  :is(.catalog-choice, .address-form) option:is(:hover,:focus-visible) { background:var(--surface-2); }
+  :is(.catalog-choice, .address-form) option:checked { background:var(--accent); color:var(--accent-ink); }
   @media (prefers-reduced-motion:no-preference) {
-    .catalog-choice select:open::picker(select) { animation:picker-in .18s ease-out; }
+    :is(.catalog-choice, .address-form) select:open::picker(select) { animation:picker-in .18s ease-out; }
     @keyframes picker-in { from { opacity:0; translate:0 -5px; } }
   }
 }
