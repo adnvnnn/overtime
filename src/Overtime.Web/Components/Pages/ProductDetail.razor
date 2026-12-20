@@ -86,33 +86,40 @@
 
                     <div class="pdp-divider"></div>
 
-                    <div class="pdp-block">
-                        <label>@Localizer["PDP_SizeLabel"]</label>
-                        <div class="size-grid @(_shake ? "shake" : "")">
-                            @foreach (var size in Product.Sizes)
-                            {
-                                <button type="button" class="size-chip @(_selectedSize == size.Size ? "selected" : "")"
-                                        disabled="@(size.StockQty <= 0)" @onclick="() => SelectSize(size)">
-                                    @size.Size.ToFa()
-                                </button>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="pdp-block">
-                        <label>@Localizer["PDP_QtyLabel"]</label>
-                        <div class="pdp-qty-row">
-                            <div class="qty-stepper">
-                                <button type="button" aria-label="@Localizer["PDP_QtyDecreaseAria"]" @onclick="QtyDec">−</button>
-                                <span>@_qty.ToFa()</span>
-                                <button type="button" aria-label="@Localizer["PDP_QtyIncreaseAria"]" @onclick="QtyInc">+</button>
+                    @if (!Product.Sizes.Any(s => s.StockQty > 0))
+                    {
+                        <p class="pdp-block">@Localizer["ProductCard_OutOfStock"]</p>
+                    }
+                    else
+                    {
+                        <div class="pdp-block">
+                            <label>@Localizer["PDP_SizeLabel"]</label>
+                            <div class="size-grid @(_shake ? "shake" : "")">
+                                @foreach (var size in Product.Sizes.Where(s => s.StockQty > 0))
+                                {
+                                    <button type="button" class="size-chip @(_selectedSize == size.Size ? "selected" : "")"
+                                            @onclick="() => SelectSize(size)">
+                                        @size.Size.ToFa()
+                                    </button>
+                                }
                             </div>
                         </div>
-                    </div>
 
-                    <div class="pdp-actions">
-                        <button class="btn btn-primary" type="button" @onclick="AddToCart">@Localizer["PDP_AddToCartBtn"]</button>
-                    </div>
+                        <div class="pdp-block">
+                            <label>@Localizer["PDP_QtyLabel"]</label>
+                            <div class="pdp-qty-row">
+                                <div class="qty-stepper">
+                                    <button type="button" aria-label="@Localizer["PDP_QtyDecreaseAria"]" @onclick="QtyDec">−</button>
+                                    <span>@_qty.ToFa()</span>
+                                    <button type="button" aria-label="@Localizer["PDP_QtyIncreaseAria"]" @onclick="QtyInc">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pdp-actions">
+                            <button class="btn btn-primary" type="button" @onclick="AddToCart">@Localizer["PDP_AddToCartBtn"]</button>
+                        </div>
+                    }
 
                     <div class="pdp-badges">
                         <span class="pdp-badge"><Icon Name="truck" />@Localizer["PDP_BadgeShipping"]</span>
