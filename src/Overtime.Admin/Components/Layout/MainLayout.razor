@@ -27,6 +27,10 @@
                 <Icon Name="package" Class="ic" />
                 <span>محصولات</span>
             </NavLink>
+            <NavLink href="/reviews" @onclick="CloseNav">
+                <Icon Name="reviews" Class="ic" />
+                <span>نظرات محصولات</span>
+            </NavLink>
             <NavLink href="/brands" @onclick="CloseNav">
                 <Icon Name="tag" Class="ic" />
                 <span>برندها</span>
@@ -113,6 +117,7 @@
         {
             "" => "داشبورد",
             "products" => "محصولات",
+            "reviews" => "نظرات محصولات",
             "brands" => "برندها",
             "banners" => "بنرها",
             "orders" => "سفارش‌ها",

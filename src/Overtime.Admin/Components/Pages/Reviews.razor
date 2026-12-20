@@ -1,0 +1,107 @@
+@page "/reviews"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@using Microsoft.EntityFrameworkCore
+@using Overtime.Data
+@using Overtime.Data.Entities.Catalog
+@inject IDbContextFactory<AppDbContext> Factory
+
+<PageTitle>نظرات محصولات | مدیریت اورتایم</PageTitle>
+<div class="panel">
+    <div class="panel-head">
+        <h2>نظرات محصولات</h2>
+        <div class="row-actions">
+            @foreach (var status in Enum.GetValues<ReviewStatus>())
+            {
+                <button type="button" class="btn btn-sm @(_filter == status ? "btn-primary" : "btn-ghost")"
+                        disabled="@_busy" @onclick="() => Load(status)">@Label(status)</button>
+            }
+        </div>
+    </div>
+    @if (_notice is not null)
+    {
+        <p role="status">@_notice</p>
+    }
+    @if (_rows.Count == 0)
+    {
+        <p>نظری در این بخش نیست.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>محصول</th><th>کاربر</th><th>امتیاز</th><th>متن نظر</th><th>عملیات</th></tr></thead>
+                <tbody>
+                    @foreach (var row in _rows)
+                    {
+                        <tr @key="row.Id">
+                            <td>@row.Product?.Name</td>
+                            <td>@(row.User?.FullName ?? row.UserId.ToFa())</td>
+                            <td>@row.Rating.ToFa() از ۵</td>
+                            <td style="white-space:pre-wrap;overflow-wrap:anywhere;min-width:14rem">@(row.Comment ?? "بدون متن")</td>
+                            <td>
+                                <div class="row-actions">
+                                    @if (row.Status != ReviewStatus.Approved)
+                                    {
+                                        <button class="btn btn-primary btn-sm" disabled="@_busy" @onclick="() => Decide(row, ReviewStatus.Approved)">تأیید و انتشار</button>
+                                    }
+                                    @if (row.Status != ReviewStatus.Rejected)
+                                    {
+                                        <button class="btn btn-ghost btn-sm" disabled="@_busy" @onclick="() => Decide(row, ReviewStatus.Rejected)">رد نظر</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private ReviewStatus _filter = ReviewStatus.Pending;
+    private List<Review> _rows = [];
+    private bool _busy;
+    private string? _notice;
+
+    private static string Label(ReviewStatus status) => status switch
+    {
+        ReviewStatus.Approved => "منتشرشده",
+        ReviewStatus.Rejected => "ردشده",
+        _ => "در انتظار تأیید"
+    };
+
+    protected override Task OnInitializedAsync() => Load(_filter);
+
+    private async Task Load(ReviewStatus status)
+    {
+        _busy = true;
+        _notice = null;
+        try
+        {
+            await using var db = await Factory.CreateDbContextAsync();
+            _rows = await db.Reviews.AsNoTracking().Include(r => r.Product).Include(r => r.User)
+                .Where(r => r.Status == status).OrderByDescending(r => r.CreatedAt).ToListAsync();
+            _filter = status;
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task Decide(Review row, ReviewStatus status)
+    {
+        if (_busy) return;
+        _busy = true;
+        try
+        {
+            await using var db = await Factory.CreateDbContextAsync();
+            var changed = await db.Reviews
+                .Where(r => r.Id == row.Id && r.Status == row.Status && r.CreatedAt == row.CreatedAt
+                    && r.Rating == row.Rating && r.Comment == row.Comment)
+                .ExecuteUpdateAsync(set => set.SetProperty(r => r.Status, status));
+            await Load(_filter);
+            _notice = changed == 0 ? "نظر تغییر کرده است. دوباره بررسی کنید." : "وضعیت نظر به «" + Label(status) + "» تغییر کرد.";
+        }
+        finally { _busy = false; }
+    }
+}
