@@ -42,10 +42,10 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
   main > section, .order-card,.address-card,.review-item,.cart-item { animation:store-enter .38s var(--ease-out); }
   .hero-slide .shoe { transition:scale .85s var(--ease-out); scale:.97; }
   .hero-slide.active .shoe { scale:1; }
-  .card,.cat,.feature,.address-card,.size-chip,.filter-tab,.card .add {
+  .card,.cat,.feature,.address-card,.size-chip,.card .add {
     transition:transform .25s var(--ease-out),box-shadow .25s,border-color .2s,background-color .2s;
   }
-  :is(.btn,.size-chip,.filter-tab,.card .add,.hero-controls button):active { scale:.96; }
+  :is(.btn,.size-chip,.card .add,.hero-controls button):active { scale:.96; }
   @media (hover:hover) {
     :is(.card,.cat,.feature,.address-card):hover {
       transform:translateY(-4px); border-color:var(--accent); box-shadow:var(--shadow);
@@ -59,7 +59,6 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
   .card .body .add { width:100%; }
   .card .tag { top:8px; inset-inline-start:8px; }
 
-  .filter-tabs { gap:6px; }
   .pdp-actions .btn { white-space:normal; }
 }
 @media (prefers-reduced-motion:reduce) {

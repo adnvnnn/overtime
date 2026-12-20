@@ -18,7 +18,7 @@ public partial class Products
     public string? UsageQuery { get; set; }
     private Services.Catalog.UsageService.Choice? _usage;
 
-    private (string Value, string Label)[] _tabs = [];
+    private (string Value, string Label)[] _categoryOptions = [];
 
     private string _category = "all";
     private string _query = "";
@@ -51,7 +51,7 @@ public partial class Products
     protected override async Task OnInitializedAsync()
     {
         var categories = await CategoryService.GetAllAsync();
-        _tabs = [("all", Localizer["Products_TabAll"].Value), .. categories.Select(c => (c.Slug, c.Name))];
+        _categoryOptions = [("all", Localizer["Products_TabAll"].Value), .. categories.Select(c => (c.Slug, c.Name))];
 
         _totalCount = await ProductService.CountAllAsync();
         _priceBounds = await ProductService.GetPriceBoundsAsync();
@@ -61,7 +61,7 @@ public partial class Products
 
     protected override async Task OnParametersSetAsync()
     {
-        _category = _tabs.FirstOrDefault(t => t.Value == CatQuery).Value ?? "all";
+        _category = _categoryOptions.FirstOrDefault(t => t.Value == CatQuery).Value ?? "all";
         _brandSlug = _allBrands.FirstOrDefault(b => b.Slug == BrandQuery)?.Slug;
         _usage = int.TryParse(UsageQuery, out var id)
             ? (await UsageService.GetChoicesAsync()).FirstOrDefault(u => u.Id == id)
@@ -96,12 +96,6 @@ public partial class Products
     private async Task OnSortChange(ChangeEventArgs e)
     {
         _sort = e.Value?.ToString() ?? "default";
-        await Refresh();
-    }
-
-    private async Task SetCategory(string cat)
-    {
-        _category = cat;
         await Refresh();
     }
 

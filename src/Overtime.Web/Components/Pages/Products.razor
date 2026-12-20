@@ -27,16 +27,22 @@
         </div>
 
         <div class="catalog-toolbar">
-            <label class="search-box">
-                <Icon Name="search" Class="ic" />
-                <input type="search" placeholder="@Localizer["Products_SearchPlaceholder"]" aria-label="@Localizer["Products_SearchAria"]" value="@_query" @oninput="OnSearchInput" />
+            <label class="catalog-search">
+                <span>@Localizer["Products_SearchAria"]</span>
+                <span class="search-box">
+                    <Icon Name="search" Class="ic" />
+                    <input type="search" placeholder="@Localizer["Products_SearchPlaceholder"]" value="@_query" @oninput="OnSearchInput" />
+                </span>
             </label>
-            <div class="filter-tabs" role="group" aria-label="@Localizer["Products_CategoryFilterAria"]">
-                @foreach (var tab in _tabs)
-                {
-                    <button type="button" class="filter-tab @(_category == tab.Value ? "active" : "")" aria-pressed="@(_category == tab.Value ? "true" : "false")" @onclick="() => SetCategory(tab.Value)">@tab.Label</button>
-                }
-            </div>
+            <label class="catalog-choice">
+                <span>@Localizer["Common_Categories"]</span>
+                <select @bind="_category" @bind:after="Refresh">
+                    @foreach (var category in _categoryOptions)
+                    {
+                        <option value="@category.Value">@category.Label</option>
+                    }
+                </select>
+            </label>
             <label class="catalog-choice">
                 <span>@Localizer["Products_BrandFilterAria"]</span>
                 <select class="brand-select" value="@(_brandSlug ?? "")" @onchange="OnBrandChange">
