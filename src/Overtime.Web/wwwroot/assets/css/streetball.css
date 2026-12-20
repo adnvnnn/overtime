@@ -1,7 +1,7 @@
 /* Shared artwork for the shop and back office. */
 :root {
   --ot-orange:#ff873e;
-  --ot-court:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 440' fill='none' stroke='%23945aff' stroke-opacity='.14' stroke-width='3'%3E%3Cg transform='rotate(-17 220 100)'%3E%3Cpath d='M2 2h496v428H2zM170 2v190h160V2M30 2v92a220 220 0 0 0 440 0V2M183 430a67 67 0 0 1 134 0M220 37h60m-70 16a40 40 0 0 0 80 0'/%3E%3Ccircle cx='250' cy='192' r='80'/%3E%3Ccircle cx='250' cy='49' r='11'/%3E%3C/g%3E%3C/svg%3E");
+  --ot-court:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 440' fill='none' stroke='%23945aff' stroke-width='2.6'%3E%3Cg transform='rotate(-17 220 100)' opacity='.16'%3E%3Cpath d='M2 430V2H498V430 M32 2V102A223 223 0 0 0 468 102V2'/%3E%3Cpath d='M169 2V193H331V2' fill='%23945aff' fill-opacity='.16'/%3E%3Cpath d='M191 193a59 59 0 0 0 118 0'/%3E%3Cpath d='M191 193a59 59 0 0 1 118 0' stroke-dasharray='9 6'/%3E%3Cpath d='M159 60h10m-10 28h10m-10 12h10m-10 28h10m-10 28h10 M331 60h10m-10 28h10m-10 12h10m-10 28h10m-10 28h10'/%3E%3Cpath d='M209 42v12a41 41 0 0 0 82 0V42 M250 42v4'/%3E%3Cpath d='M220 42h60' stroke-width='5'/%3E%3Ccircle cx='250' cy='54' r='8' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .ot-emblem {
@@ -12,12 +12,12 @@
   background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52' stroke='%23251a35' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='rotate(-15 23 31)'%3E%3Cpath fill='%23ffcb4e' stroke='white' stroke-width='4' d='M12 14 9 4l9 5 5-7 5 7 9-5-3 10Z'/%3E%3Cpath fill='%23ffcb4e' d='M12 14 9 4l9 5 5-7 5 7 9-5-3 10Z'/%3E%3Ccircle cx='23' cy='31' r='19' fill='%23ff873e' stroke='white' stroke-width='4'/%3E%3Ccircle cx='23' cy='31' r='18' fill='%23ff873e'/%3E%3Cpath fill='none' d='M5 31h36M23 13v36M10 19q14 12 0 24M36 19q-14 12 0 24'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-main:not(.admin-content):not(:has(.hero)), .admin-content, .login-shell {
+main, .login-shell {
   position:relative;
   isolation:isolate;
 }
-main:not(.admin-content):not(:has(.hero))::before,
-.admin-content::before, .login-shell::before {
+main::before,
+.login-shell::before {
   content:"";
   position:absolute;
   inset:0;
@@ -52,5 +52,5 @@ main:not(.admin-content):not(:has(.hero))::before,
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .ot-emblem { transition:transform .36s cubic-bezier(.2,.85,.32,1.4); }
-  :is(.brand,.sidebar-brand,.login-brand):hover .ot-emblem { transform:rotate(14deg) translateY(-2px); }
+  :is(.brand,.sidebar-brand,.login-brand,.hero-art):hover .ot-emblem { transform:rotate(14deg) translateY(-2px); }
 }

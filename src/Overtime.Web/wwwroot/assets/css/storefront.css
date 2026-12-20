@@ -119,15 +119,10 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
 
 /* Streetball artwork */
 .hero { position:relative; isolation:isolate; }
-.half-court {
-  position:absolute; z-index:-1; pointer-events:none; color:var(--accent);
-  width:clamp(460px,55vw,860px); top:-8%; left:-10%; transform:rotate(-17deg); opacity:.14;
-}
-.street-ball {
+.hero-art .ot-emblem {
   position:absolute; z-index:2; pointer-events:none; top:3%; inset-inline-end:3%;
-  width:21%; max-width:115px; filter:drop-shadow(0 5px 3px #180e302f);
+  width:min(14%,72px); height:auto; aspect-ratio:46/52; filter:drop-shadow(0 5px 3px #180e302f);
 }
-.street-ball-seams { transform-origin:49px 59px; }
 .eyebrow.street-label::before { content:none; }
 .street-label svg { width:28px; height:28px; flex:none; transform:rotate(-9deg); }
 .hero .street-label svg { fill:#ffb447; color:#281939; transform:rotate(9deg); }
@@ -138,12 +133,7 @@ main .sec-head .eyebrow, .pdp-cat { color:var(--accent); font-weight:800; }
 .court-marks svg { width:24px; height:24px; }
 .court-marks svg:first-child { fill:#ff873e; color:#281939; }
 .court-marks svg:nth-child(2) { color:var(--accent); transform:rotate(-10deg); }
-@media (max-width:900px) {
-  .half-court { top:auto; bottom:-3%; left:50%; width:90%; transform:translateX(-50%) rotate(-12deg); }
-}
 @media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  .street-ball-seams { transition:transform .7s var(--ease-out); }
-  .hero-art:hover .street-ball-seams { transform:rotate(-125deg); }
   .street-label svg { transition:transform .35s var(--ease-out); }
   .sec-head:hover .street-label svg { transform:rotate(8deg) translateY(-2px); }
 }
