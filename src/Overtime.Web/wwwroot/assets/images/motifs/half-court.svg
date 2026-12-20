@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" fill="none"
+     stroke="#945aff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(-17 250 205)">
+    <!-- Open perimeter, without the outer frame or lane ticks. -->
+    <path d="M42 110v46a208 208 0 0 0 416 0v-46"/>
+    <path d="M175 81h150v177H175z" fill="#945aff" fill-opacity=".12"/>
+    <path d="M195 258a55 55 0 0 0 110 0"/>
+    <path d="M195 258a55 55 0 0 1 110 0" stroke-width="2.8" stroke-dasharray="10 7"/>
+    <!-- Backboard, rim and restricted area -->
+    <path d="M211 116v14a39 39 0 0 0 78 0v-14"/>
+    <path d="M221 114h58m-29 0v6" stroke-width="6"/>
+    <circle cx="250" cy="131" r="11" stroke-width="4.5"/>
+  </g>
+</svg>

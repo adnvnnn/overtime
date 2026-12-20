@@ -1,7 +1,6 @@
 /* Shared artwork for the shop and back office. */
 :root {
   --ot-orange:#ff873e;
-  --ot-court:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 440' fill='none' stroke='%23945aff' stroke-width='2.6'%3E%3Cg transform='rotate(-17 220 100)' opacity='.16'%3E%3Cpath d='M2 430V2H498V430 M32 2V102A223 223 0 0 0 468 102V2'/%3E%3Cpath d='M169 2V193H331V2' fill='%23945aff' fill-opacity='.16'/%3E%3Cpath d='M191 193a59 59 0 0 0 118 0'/%3E%3Cpath d='M191 193a59 59 0 0 1 118 0' stroke-dasharray='9 6'/%3E%3Cpath d='M159 60h10m-10 28h10m-10 12h10m-10 28h10m-10 28h10 M331 60h10m-10 28h10m-10 12h10m-10 28h10m-10 28h10'/%3E%3Cpath d='M209 42v12a41 41 0 0 0 82 0V42 M250 42v4'/%3E%3Cpath d='M220 42h60' stroke-width='5'/%3E%3Ccircle cx='250' cy='54' r='8' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .ot-emblem {
@@ -27,9 +26,10 @@ main::before,
   opacity:.16;
 }
 main:has(> .hero)::before {
-  background:var(--ot-court) no-repeat left -110px top -92px / clamp(340px,42vw,640px) auto;
-  opacity:1;
-  mask-image:linear-gradient(120deg,#000 0%,transparent 65%);
+  background-image:url("../images/motifs/half-court.svg");
+  background-position-x:-110px;
+  background-size:clamp(340px,42vw,640px) auto;
+  opacity:.21;
 }
 .admin-content[data-page="products"] { --page-art:url("../images/motifs/tags.svg"); }
 .admin-content[data-page^="products/"] { --page-art:url("../images/motifs/shoe.svg"); }
