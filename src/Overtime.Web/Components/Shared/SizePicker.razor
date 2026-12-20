@@ -1,0 +1,60 @@
+@using Overtime.Data.Entities.Catalog
+@inject IStringLocalizer<AppStrings> Localizer
+
+@{
+    var available = Sizes.Where(s => s.StockQty > 0).OrderBy(s => s.Size).ToList();
+    var index = available.FindIndex(s => s.Size == Selected);
+    var position = index < 0 ? 50 : (2 * index + 1) * 50.0 / available.Count;
+}
+<div class="size-picker" style="--size-position:@(position.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%">
+    <div class="size-caption">
+        <strong>@Localizer["Finder_Choose"]</strong>
+        <span role="status">
+            @if (index >= 0)
+            {
+                <b @key="Selected">@Localizer["Size_Stock", available[index].Size.ToFa(), available[index].StockQty.ToFa()]</b>
+            }
+            else
+            {
+                @Localizer["Size_Available", available.Count.ToFa()]
+            }
+        </span>
+    </div>
+    <div class="size-grid @(Shake ? "shake" : "")" role="group" aria-label="@Localizer["PDP_SizeLabel"]">
+        @foreach (var option in available)
+        {
+            <button @key="option.Size" type="button" disabled="@Disabled"
+                    class="size-chip @(Selected == option.Size ? "selected" : "")"
+                    aria-label="@Localizer["Size_Stock", option.Size.ToFa(), option.StockQty.ToFa()]"
+                    aria-pressed="@(Selected == option.Size ? "true" : "false")"
+                    @onclick="() => OnSelect.InvokeAsync(option.Size)">
+                <span>@option.Size.ToFa()</span>
+                <small aria-hidden="true">@Localizer["Size_Pairs", option.StockQty.ToFa()]</small>
+                @if (Selected == option.Size)
+                {
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                        <path d="M2 6l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                }
+            </button>
+        }
+    </div>
+    @if (available.Count > 1)
+    {
+        <div class="size-ruler" aria-hidden="true">
+            @foreach (var option in available)
+            {
+                <span class="@(Selected == option.Size ? "current" : "")"></span>
+            }
+            <i hidden="@(index < 0)"></i>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ProductSize> Sizes { get; set; } = [];
+    [Parameter] public int? Selected { get; set; }
+    [Parameter] public bool Shake { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter, EditorRequired] public EventCallback<int> OnSelect { get; set; }
+}

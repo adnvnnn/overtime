@@ -1,7 +1,8 @@
 @using Overtime.Data.Entities.Catalog
 @using Overtime.Web.Services.Cart
 @inject CartService CartService
-@inject ToastService ToastService
+@inject Overtime.Web.Services.Catalog.ProductService Catalog
+@inject IJSRuntime JS
 @inject IStringLocalizer<AppStrings> Localizer
 
 <article class="card">
@@ -19,17 +20,43 @@
         <h3><a href="@($"/product/{Product.Slug}")">@Product.Name</a></h3>
         <div class="row">
             <span class="price">@Product.Price.ToFa()<small>@Localizer["Common_Toman"]</small></span>
-            <button class="add" type="button" disabled="@_added" @onclick="Add">@(_added ? Localizer["ProductCard_Added"] : Localizer["ProductCard_AddToCart"])</button>
+            <button class="add" type="button" aria-haspopup="dialog" disabled="@_busy" @onclick="Choose">@Localizer["Finder_Choose"]</button>
         </div>
     </div>
+    <dialog class="size-dialog" @ref="_dialog" aria-label="@Product.Name">
+        <div class="size-heading">
+            @if (MainImage.Length > 0)
+            {
+                <img src="@MainImage" alt="" loading="lazy" />
+            }
+            <div><b dir="auto">@Product.Name</b><span>@Product.Price.ToFa() @Localizer["Common_Toman"]</span></div>
+            <form method="dialog">
+                <button type="submit" aria-label="@Localizer["Common_Close"]" disabled="@_busy"><Icon Name="x" Class="ic" /></button>
+            </form>
+        </div>
+        @if (_sizes.Count > 0)
+        {
+            <SizePicker Sizes="_sizes" Selected="_selected" Disabled="_busy" OnSelect="Select" />
+            <button class="btn btn-primary" type="button" disabled="@(_busy || _selected is null)" @onclick="Add">
+                @(_selected is int size ? Localizer["Finder_Add", size.ToFa()] : Localizer["ProductCard_AddToCart"])
+            </button>
+        }
+        @if (_error is not null)
+        {
+            <p role="alert">@_error</p>
+        }
+    </dialog>
 </article>
 
 @code {
     [Parameter, EditorRequired]
     public Product Product { get; set; } = null!;
 
-    private bool _added;
-
+    private ElementReference _dialog;
+    private List<ProductSize> _sizes = [];
+    private int? _selected;
+    private bool _busy;
+    private string? _error;
     private string MainImage => Product.Images.Count > 0 ? Product.Images[0].Url : "";
 
     private string CategoryLine => string.Join(" · ",
@@ -43,20 +70,43 @@
         _ => "--accent",
     };
 
+    private void Select(int size)
+    {
+        _selected = size;
+        _error = null;
+    }
+
+    private async Task Choose()
+    {
+        if (_busy) return;
+        _busy = true;
+        try
+        {
+            _selected = null;
+            _sizes = await Catalog.GetSizesAsync(Product.Id);
+            _error = _sizes.Count == 0 ? Localizer["ProductCard_OutOfStock"].Value : null;
+        }
+        finally { _busy = false; }
+        StateHasChanged();
+        await JS.InvokeVoidAsync("overtimeSizeDialog.open", _dialog);
+    }
+
     private async Task Add()
     {
-        var added = await CartService.QuickAddAsync(Product.Id);
-        if (!added)
+        if (_busy || _selected is not int size) return;
+        _busy = true;
+        try
         {
-            ToastService.ShowMessage(Localizer["ProductCard_OutOfStock"].Value);
-            return;
+            if (await CartService.AddItemAsync(Product.Id, size, 1) == 0)
+            {
+                _sizes = await Catalog.GetSizesAsync(Product.Id);
+                _selected = null;
+                _error = Localizer["PDP_InsufficientStock"].Value;
+                return;
+            }
+            await JS.InvokeVoidAsync("overtimeSizeDialog.close", _dialog);
+            CartService.OpenDrawer();
         }
-
-        ToastService.ShowMessage(Localizer["ProductCard_AddedToCart", Product.Name].Value);
-        _added = true;
-        StateHasChanged();
-        await Task.Delay(1100);
-        _added = false;
-        StateHasChanged();
+        finally { _busy = false; }
     }
 }

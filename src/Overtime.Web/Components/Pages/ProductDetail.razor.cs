@@ -14,6 +14,10 @@ public partial class ProductDetail
     [Parameter]
     public string Slug { get; set; } = "";
 
+    private bool _adding;
+    private int QuantityLimit => Math.Min(10, Product?.Sizes
+        .FirstOrDefault(s => s.Size == _selectedSize)?.StockQty ?? 1);
+
     private string? _loadedSlug;
     private Product? Product;
     private List<ProductImage> _images = [];
@@ -109,14 +113,13 @@ public partial class ProductDetail
         StateHasChanged();
     }
 
-    private void SelectSize(ProductSize size)
+    private void SelectSize(int size)
     {
-        if (size.StockQty <= 0)
-            return;
-        _selectedSize = size.Size;
+        _selectedSize = size;
+        _qty = Math.Min(_qty, QuantityLimit);
     }
 
-    private void QtyInc() => _qty = Math.Min(10, _qty + 1);
+    private void QtyInc() => _qty = Math.Min(QuantityLimit, _qty + 1);
     private void QtyDec() => _qty = Math.Max(1, _qty - 1);
 
     private async Task AddToCart()
@@ -135,7 +138,11 @@ public partial class ProductDetail
             return;
         }
 
-        var added = await CartService.AddItemAsync(Product.Id, _selectedSize.Value, _qty);
+        if (_adding) return;
+        _adding = true;
+        int added;
+        try { added = await CartService.AddItemAsync(Product.Id, _selectedSize.Value, _qty); }
+        finally { _adding = false; }
         if (added == 0)
         {
             ToastService.ShowMessage(Localizer["PDP_InsufficientStock"].Value);

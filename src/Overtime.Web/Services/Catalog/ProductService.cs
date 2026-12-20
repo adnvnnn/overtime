@@ -8,6 +8,13 @@ public class ProductService(IDbContextFactory<AppDbContext> dbFactory)
 {
     public sealed record Match(int Id, string Slug, string Name, long Price, string? Image);
 
+    public async Task<List<ProductSize>> GetSizesAsync(int productId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        return await db.ProductSizes.AsNoTracking()
+            .Where(s => s.ProductId == productId && s.StockQty > 0)
+            .OrderBy(s => s.Size).ToListAsync();
+    }
     public async Task<int[]> GetAvailableSizesAsync()
     {
         await using var db = await dbFactory.CreateDbContextAsync();

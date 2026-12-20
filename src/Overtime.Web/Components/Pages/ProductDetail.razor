@@ -93,31 +93,22 @@
                     else
                     {
                         <div class="pdp-block">
-                            <label>@Localizer["PDP_SizeLabel"]</label>
-                            <div class="size-grid @(_shake ? "shake" : "")">
-                                @foreach (var size in Product.Sizes.Where(s => s.StockQty > 0))
-                                {
-                                    <button type="button" class="size-chip @(_selectedSize == size.Size ? "selected" : "")"
-                                            @onclick="() => SelectSize(size)">
-                                        @size.Size.ToFa()
-                                    </button>
-                                }
-                            </div>
+                            <SizePicker Sizes="Product.Sizes" Selected="_selectedSize" OnSelect="SelectSize" Shake="_shake" Disabled="_adding" />
                         </div>
 
                         <div class="pdp-block">
                             <label>@Localizer["PDP_QtyLabel"]</label>
                             <div class="pdp-qty-row">
                                 <div class="qty-stepper">
-                                    <button type="button" aria-label="@Localizer["PDP_QtyDecreaseAria"]" @onclick="QtyDec">−</button>
+                                    <button type="button" disabled="@(_adding || _qty <= 1)" aria-label="@Localizer["PDP_QtyDecreaseAria"]" @onclick="QtyDec">−</button>
                                     <span>@_qty.ToFa()</span>
-                                    <button type="button" aria-label="@Localizer["PDP_QtyIncreaseAria"]" @onclick="QtyInc">+</button>
+                                    <button type="button" disabled="@(_adding || _qty >= QuantityLimit)" aria-label="@Localizer["PDP_QtyIncreaseAria"]" @onclick="QtyInc">+</button>
                                 </div>
                             </div>
                         </div>
 
                         <div class="pdp-actions">
-                            <button class="btn btn-primary" type="button" @onclick="AddToCart">@Localizer["PDP_AddToCartBtn"]</button>
+                            <button class="btn btn-primary" type="button" disabled="@_adding" @onclick="AddToCart">@Localizer["PDP_AddToCartBtn"]</button>
                         </div>
                     }
 
@@ -210,7 +201,7 @@
             </div>
 
             <div class="related-head">
-                <p class="eyebrow street-label"><Icon Name="hoop" aria-hidden="true" />@Localizer["PDP_RelatedEyebrow"]</p>
+                <p class="eyebrow">@Localizer["PDP_RelatedEyebrow"]</p>
                 <h2>@Localizer["PDP_RelatedHeading"]</h2>
             </div>
             <div class="products">
