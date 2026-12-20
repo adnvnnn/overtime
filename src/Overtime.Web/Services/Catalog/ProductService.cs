@@ -7,7 +7,7 @@ namespace Overtime.Web.Services.Catalog;
 public class ProductService(IDbContextFactory<AppDbContext> dbFactory)
 {
     public async Task<List<Product>> GetCatalogAsync(string categorySlug = "all", string? query = null, string sort = "default",
-        long? minPrice = null, long? maxPrice = null, bool inStockOnly = false, string? brandSlug = null)
+        long? minPrice = null, long? maxPrice = null, bool inStockOnly = false, string? brandSlug = null, int? usageId = null)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
         IQueryable<Product> q = db.Products
@@ -39,6 +39,9 @@ public class ProductService(IDbContextFactory<AppDbContext> dbFactory)
 
         q = sort switch
         {
+        if (usageId.HasValue)
+            q = q.Where(p => p.Usages.Any(u => u.Id == usageId.Value));
+
             "price-asc" => q.OrderBy(p => p.Price),
             "price-desc" => q.OrderByDescending(p => p.Price),
             "name" => q.OrderBy(p => p.Name),

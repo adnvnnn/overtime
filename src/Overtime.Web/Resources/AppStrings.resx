@@ -418,4 +418,5 @@
   <data name="Reconnect_ResumeBtn" xml:space="preserve"><value>از سرگیری</value></data>
   <data name="Home_Pause" xml:space="preserve"><value>توقف پخش خودکار</value></data>
   <data name="Home_Play" xml:space="preserve"><value>ادامه پخش خودکار</value></data>
+  <data name="Usage_Heading" xml:space="preserve"><value>کتونی‌های {0}</value></data>
 </root>

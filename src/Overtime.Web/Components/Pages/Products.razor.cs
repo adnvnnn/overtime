@@ -14,6 +14,10 @@ public partial class Products
     [SupplyParameterFromQuery(Name = "brand")]
     public string? BrandQuery { get; set; }
 
+    [SupplyParameterFromQuery(Name = "usage")]
+    public string? UsageQuery { get; set; }
+    private Services.Catalog.UsageService.Choice? _usage;
+
     private (string Value, string Label)[] _tabs = [];
 
     private string _category = "all";
@@ -29,7 +33,7 @@ public partial class Products
     private string? _brandSlug;
     private List<Brand> _allBrands = [];
     private int _requestId;
-    private bool HasFilters => _category != "all" || _query.Length > 0 || _sort != "default"
+    private bool HasFilters => _usage != null || _category != "all" || _query.Length > 0 || _sort != "default"
         || _brandSlug != null || _inStockOnly || _minPrice.HasValue || _maxPrice.HasValue;
 
     private string MinPercent => FormatPercent(_minPrice ?? _priceBounds.Min);
@@ -59,13 +63,16 @@ public partial class Products
     {
         _category = _tabs.FirstOrDefault(t => t.Value == CatQuery).Value ?? "all";
         _brandSlug = _allBrands.FirstOrDefault(b => b.Slug == BrandQuery)?.Slug;
+        _usage = int.TryParse(UsageQuery, out var id)
+            ? (await UsageService.GetChoicesAsync()).FirstOrDefault(u => u.Id == id)
+            : null;
         await Refresh();
     }
 
     private async Task Refresh()
     {
         var requestId = ++_requestId;
-        var results = await ProductService.GetCatalogAsync(_category, _query, _sort, _minPrice, _maxPrice, _inStockOnly, _brandSlug);
+        var results = await ProductService.GetCatalogAsync(_category, _query, _sort, _minPrice, _maxPrice, _inStockOnly, _brandSlug, _usage?.Id);
         if (requestId != _requestId)
             return;
 
@@ -120,6 +127,7 @@ public partial class Products
 
     private async Task ResetFilters()
     {
+        _usage = null;
         _category = "all";
         _query = "";
         _sort = "default";

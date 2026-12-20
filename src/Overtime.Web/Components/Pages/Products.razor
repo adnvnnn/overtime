@@ -1,6 +1,7 @@
 @page "/products"
 @using Overtime.Web.Services.Catalog
 @inject ProductService ProductService
+@inject UsageService UsageService
 @inject BrandService BrandService
 @inject CategoryService CategoryService
 @inject IStringLocalizer<AppStrings> Localizer
@@ -20,7 +21,7 @@
         <div class="sec-head">
             <div>
                 <p class="eyebrow street-label"><Icon Name="spray" aria-hidden="true" />@Localizer["Products_Eyebrow"]</p>
-                <h1>@Localizer["Products_Heading"]</h1>
+                <h1>@(_usage is null ? Localizer["Products_Heading"] : Localizer["Usage_Heading", _usage.Name])</h1>
             </div>
             <p class="lede" role="status">@_countText</p>
         </div>
