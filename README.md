@@ -17,6 +17,19 @@ Both applications use the same SQL Server database.
 
 The base connection string targets local SQL Server and validates its TLS certificate. The Development configuration allows a locally trusted/self-signed SQL Server certificate; do not use that development setting in production. Set `ConnectionStrings__Default` to a production connection whose server certificate is valid.
 
+## Production configuration
+
+Each app includes an `appsettings.Production.example.json` template. Copy it to
+`appsettings.Production.json` in the same directory for each deployment. Replace
+the sample hosts and SQL Server name. Both apps must use the same database.
+The examples use integrated authentication. For SQL credentials, supply the
+entire connection string through `ConnectionStrings__Default` in the host's
+secret manager. Set `Admin__Password` only for the initial admin setup.
+
+Keep the environment set to `Production`. Git ignores the deployment files.
+Use `dotnet user-secrets` for local development only. Its default storage is
+outside the repository.
+
 ## Run locally
 
 ```powershell
