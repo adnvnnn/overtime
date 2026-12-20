@@ -328,7 +328,6 @@
     border: 1px solid var(--line); background: var(--bg); color: var(--ink);
     font-family: inherit; font-size: 14px; resize: vertical; min-height: 70px;
   }
-  .review-comment:focus{ outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 
   .review-list{ display:flex; flex-direction:column; gap:18px; max-width: 720px; }
   .review-item{ padding-bottom: 18px; border-bottom: 1px solid var(--line); }
